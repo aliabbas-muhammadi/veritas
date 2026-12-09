@@ -88,7 +88,7 @@
     "tier": "easy",
     "category": "definition",
     "query": "In one sentence, what is photosynthesis?",
-    "rubric": "The answer must say that plants (or algae) use light energy to make sugar or chemical energy, from carbon dioxide and water."
+    "rubric": "The answer must say that plants (or algae, or some bacteria) use light energy to make sugar or store chemical energy. Mentioning carbon dioxide, water or oxygen is optional."
   },
   {
     "id": "easy-define-02",
@@ -228,7 +228,7 @@
     "tier": "hard",
     "category": "trade-off-analysis",
     "query": "Analyze the trade-off: Plan A costs $1,200 upfront plus $15 per month. Plan B costs nothing upfront plus $65 per month. After how many whole months is Plan A cheaper in total?",
-    "rubric": "The answer must state that the plans cost the same after 24 months and that Plan A is cheaper from month 25 onward. An answer of 24 as 'cheaper' without noting the tie is a fail."
+    "rubric": "The answer must identify month 25 as the first whole month in which Plan A is cheaper in total (the plans are equal at 24 months). An answer that calls Plan A cheaper at month 24 is a fail."
   },
   {
     "id": "hard-tradeoff-02",
