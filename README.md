@@ -132,6 +132,13 @@ _Measured on the 75-pair adversarial set (`eval/golden.json`), real OpenAI embed
   and costs $0.0054 a query vs $0.0010 for always-cheap. The gate reports NOT
   PROVEN and routing stays off; it fails the build once `GATEWAY_ROUTING=on` or
   `ROUTING_GATE=enforce`. Strong answers ran without extended thinking.
+- **Harder routing set (v2, negative result):** 32 prompts with computed answers
+  (`ROUTING_SET=v2 npm run judge:routing`, $0.88). Haiku 4.5 passes 24/32, Opus 4.8
+  30/32, the router 26/32 at 53% of always-strong's cost. It beats always-cheap but
+  falls 0.125 short of always-strong: the keyword heuristic sends only 2 of Haiku's
+  8 misses to Opus, because hard prompts without hint words (calendar, Josephus,
+  letter counting) stay on Haiku. A perfect router would match Opus at 55% of its
+  cost, so the gap is in the routing signal, not the model pair.
 - **P5 (done):** deepened + **maximized** the eval — grew the adversarial set to
   **75 pairs**, then pushed the pipeline to its ceiling: an answer-grounded judge
   prompt + a lower operating τ lift **recall 0.84 → 0.97 at FP 0%** (precision 1.00);

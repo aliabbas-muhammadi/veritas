@@ -12,8 +12,10 @@
  * collapsing to one model. The eval exists (`npm run eval`, routing section) and
  * this heuristic does not clear the bar: on the 48-prompt routing set (2026-12-09)
  * Haiku 4.5 and Opus 4.8 both pass 47/48, so routing adds no quality (0.979 vs
- * 0.979) at 5.5x the cost of always-cheap. Routing stays off until a router, or a
- * harder set, shows a real quality gain.
+ * 0.979) at 5.5x the cost of always-cheap. On the harder 32-prompt v2 set Haiku
+ * misses 8, but the router recovers only 2 of them (0.813 vs 0.938 always-strong):
+ * hard prompts without hint words stay cheap. Routing stays off until a better
+ * signal than keywords clears both sets.
  */
 import type { GatewayRequest } from "./types";
 
