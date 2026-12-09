@@ -42,3 +42,6 @@ next-env.d.ts
 
 # keep the template
 !.env.example
+
+# judge:routing progress while a run is in flight
+/data/*.partial

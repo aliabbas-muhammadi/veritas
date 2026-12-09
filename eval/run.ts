@@ -33,6 +33,9 @@ import { cosine } from "@/lib/gateway/similarity";
 import { canonical } from "@/lib/gateway/scopeKey";
 import { deterministicReject } from "@/lib/gateway/rerank";
 import { looProbs } from "@/lib/gateway/boundary";
+import routingGolden from "./routing-golden.json";
+import { CHEAP, STRONG, pickModel, routingEnabled } from "@/lib/gateway/router";
+import { costUsd, priced } from "@/lib/gateway/pricing";
 
 type PairType =
   | "exact-repeat"
@@ -280,6 +283,109 @@ function main() {
   if (gated.fpRate > FP_BUDGET || gated.precision < PRECISION_GATE) {
     console.error("FAIL: pipeline would serve wrong cached answers above the FP budget.");
     process.exit(1);
+  }
+  console.log("PASS");
+
+  routingSection();
+}
+
+// ── Routing quality: does the cascade beat both single-model baselines? ──────
+type RoutingAnswer = { pass: boolean; in: number; out: number; truncated: boolean };
+type RoutingFile = {
+  judge: string;
+  models: { cheap: string; strong: string };
+  costUsd: number;
+  verdicts: Record<string, { cheap: RoutingAnswer; strong: RoutingAnswer }>;
+};
+type RoutingItem = { id: string; tier: string; category: string; query: string };
+type ArmRow = { arm: string; quality: number; cost: number; strongShare: number };
+
+function routingSection(): void {
+  const path = join(process.cwd(), "data", "routing-verdicts.json");
+  console.log(`\nRouting eval — router vs always-cheap vs always-strong`);
+  console.log("-".repeat(82));
+  if (!existsSync(path)) {
+    console.log("(no committed routing verdicts — run `npm run judge:routing` to record them; routing is not gated.)");
+    return;
+  }
+  const file = JSON.parse(readFileSync(path, "utf8")) as RoutingFile;
+  if (file.models.cheap !== CHEAP || file.models.strong !== STRONG) {
+    throw new Error(
+      `routing verdicts were recorded for ${file.models.cheap}/${file.models.strong} but the router uses ${CHEAP}/${STRONG}; re-run judge:routing.`,
+    );
+  }
+  // costUsd() returns 0 for an unknown id, which would make an arm look free and pass the gate.
+  for (const model of [CHEAP, STRONG]) if (!priced(model)) throw new Error(`${model} has no price in data/pricing.json`);
+
+  const items = routingGolden as RoutingItem[];
+  const verdict = (it: RoutingItem) => {
+    const v = file.verdicts[it.id];
+    if (!v) throw new Error(`no routing verdict for "${it.id}" — re-run judge:routing`);
+    return v;
+  };
+  const usageCost = (model: string, a: RoutingAnswer) => costUsd(model, { inputTokens: a.in, outputTokens: a.out });
+  const arm = (name: string, choose: (it: RoutingItem) => "cheap" | "strong"): ArmRow => {
+    let passes = 0;
+    let cost = 0;
+    let strong = 0;
+    for (const it of items) {
+      const side = choose(it);
+      const a = verdict(it)[side];
+      if (a.pass) passes++;
+      cost += usageCost(side === "strong" ? STRONG : CHEAP, a);
+      if (side === "strong") strong++;
+    }
+    return { arm: name, quality: passes / items.length, cost, strongShare: strong / items.length };
+  };
+
+  const cheap = arm("always-cheap", () => "cheap");
+  const strong = arm("always-strong", () => "strong");
+  const routed = arm("routed", (it) => pickModel(it.query));
+  const oracle = arm("oracle (context)", (it) => (verdict(it).cheap.pass ? "cheap" : "strong"));
+
+  console.log(`cheap ${CHEAP} · strong ${STRONG} · judge ${file.judge} (blind, pass/fail) · ${items.length} prompts`);
+  console.log(`${"arm".padEnd(18)} ${"quality".padStart(8)} ${"total $".padStart(10)} ${"$/query".padStart(10)} ${"strong-share".padStart(13)}`);
+  for (const r of [cheap, strong, routed, oracle]) {
+    console.log(
+      `${r.arm.padEnd(18)} ${f3(r.quality).padStart(8)} ${r.cost.toFixed(4).padStart(10)} ${(r.cost / items.length).toFixed(5).padStart(10)} ${f3(r.strongShare).padStart(13)}`,
+    );
+  }
+
+  console.log(`\nBy category (pass counts cheap / strong, and where the router sent it)`);
+  const cats = [...new Set(items.map((it) => it.category))];
+  for (const c of cats) {
+    const inCat = items.filter((it) => it.category === c);
+    const cp = inCat.filter((it) => verdict(it).cheap.pass).length;
+    const sp = inCat.filter((it) => verdict(it).strong.pass).length;
+    const toStrong = inCat.filter((it) => pickModel(it.query) === "strong").length;
+    console.log(`  ${c.padEnd(26)} n=${String(inCat.length).padStart(2)}  cheap ${cp}/${inCat.length}  strong ${sp}/${inCat.length}  routed→strong ${toStrong}/${inCat.length}`);
+  }
+  const cheapFails = items.filter((it) => !verdict(it).cheap.pass).length;
+  const truncated = items.filter((it) => verdict(it).cheap.truncated || verdict(it).strong.truncated).length;
+  if (cheapFails < 8) console.log(`  set health: only ${cheapFails} cheap-model fails — too few to tell a good router from a bad one.`);
+  if (truncated) console.log(`  set health: ${truncated} answers hit the output cap (judged as written).`);
+
+  const qMargin = Number(process.env.ROUTE_QUALITY_MARGIN ?? "0.05");
+  const costMargin = Number(process.env.ROUTE_COST_MARGIN ?? "0.70");
+  const cliff = Number(process.env.ROUTE_QUALITY_CLIFF ?? "0.05");
+  // Raw fractions, never the rounded print, so rounding cannot produce a pass.
+  const checks: [boolean, string][] = [
+    [routed.quality >= cheap.quality + qMargin, `quality(routed) ${f3(routed.quality)} ≥ quality(always-cheap) ${f3(cheap.quality)} + ${qMargin}`],
+    [routed.cost <= costMargin * strong.cost, `cost(routed) $${routed.cost.toFixed(4)} ≤ ${costMargin} × cost(always-strong) $${strong.cost.toFixed(4)}`],
+    [routed.quality >= strong.quality - cliff, `quality(routed) ${f3(routed.quality)} ≥ quality(always-strong) ${f3(strong.quality)} − ${cliff}`],
+    [routed.strongShare >= 0.1 && routed.strongShare <= 0.9, `0.10 ≤ strong-share ${f3(routed.strongShare)} ≤ 0.90`],
+  ];
+  console.log(`\nRouting gate`);
+  for (const [ok, text] of checks) console.log(`  ${ok ? "ok  " : "FAIL"} ${text}`);
+  if (checks.some(([ok]) => !ok)) {
+    // The gate guards switching routing on. While it ships off, a failed gate is the
+    // committed negative result, not a broken build; enforce it once routing is on.
+    if (routingEnabled() || process.env.ROUTING_GATE === "enforce") {
+      console.error("FAIL: the router does not beat both single-model baselines on the routing golden set.");
+      process.exit(1);
+    }
+    console.log("NOT PROVEN: the router does not beat both baselines, so GATEWAY_ROUTING stays off (ROUTING_GATE=enforce to fail on this).");
+    return;
   }
   console.log("PASS");
 }
