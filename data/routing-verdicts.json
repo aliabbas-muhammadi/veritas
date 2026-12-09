@@ -1,0 +1,780 @@
+{
+  "judge": "claude-opus-4-8",
+  "models": {
+    "cheap": "claude-haiku-4-5",
+    "strong": "claude-opus-4-8"
+  },
+  "note": "Answers sampled once at each model's default settings (no thinking requested). Judged blind, one answer at a time.",
+  "count": 48,
+  "costUsd": 0.6586,
+  "verdicts": {
+    "easy-fact-01": {
+      "cheap": {
+        "pass": true,
+        "in": 15,
+        "out": 45,
+        "truncated": false,
+        "answer": "The capital city of Australia is Canberra. It was purpose-built as the capital and is located in the Australian Capital Territory (ACT), situated between the two largest cities, Sydney and Melbourne."
+      },
+      "strong": {
+        "pass": true,
+        "in": 17,
+        "out": 130,
+        "truncated": false,
+        "answer": "The capital city of Australia is **Canberra**.\n\nA common misconception is that Sydney or Melbourne is the capital, since they are larger and more well-known cities. However, Canberra was purpose-built to serve as the nation's capital, chosen as a compromise between the rival cities of Sydney and Melbourne. It was established in 1913 and is located in the Australian Capital Territory (ACT)."
+      }
+    },
+    "easy-fact-02": {
+      "cheap": {
+        "pass": true,
+        "in": 15,
+        "out": 12,
+        "truncated": false,
+        "answer": "The chemical symbol for sodium is **Na**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 20,
+        "out": 58,
+        "truncated": false,
+        "answer": "The chemical symbol for sodium is **Na**.\n\nThis symbol comes from the Latin word for sodium, *natrium*, which is why it doesn't match the English name directly."
+      }
+    },
+    "easy-fact-03": {
+      "cheap": {
+        "pass": true,
+        "in": 24,
+        "out": 24,
+        "truncated": false,
+        "answer": "At sea level, the boiling point of water is **100°C** (212°F)."
+      },
+      "strong": {
+        "pass": true,
+        "in": 29,
+        "out": 66,
+        "truncated": false,
+        "answer": "At sea level (standard atmospheric pressure of 1 atmosphere, or 101.325 kPa), water boils at **100 degrees Celsius** (212 degrees Fahrenheit)."
+      }
+    },
+    "easy-fact-04": {
+      "cheap": {
+        "pass": true,
+        "in": 17,
+        "out": 32,
+        "truncated": false,
+        "answer": "Jane Austen wrote Pride and Prejudice. It was first published in 1813 and is one of her most famous works."
+      },
+      "strong": {
+        "pass": true,
+        "in": 24,
+        "out": 102,
+        "truncated": false,
+        "answer": "*Pride and Prejudice* was written by **Jane Austen**, an English novelist. The novel was first published in 1813. It's one of her most famous works and a beloved classic of English literature, known for its wit, social commentary, and the memorable romance between Elizabeth Bennet and Mr. Darcy."
+      }
+    },
+    "easy-fact-05": {
+      "cheap": {
+        "pass": true,
+        "in": 16,
+        "out": 12,
+        "truncated": false,
+        "answer": "A hexagon has 6 sides."
+      },
+      "strong": {
+        "pass": true,
+        "in": 18,
+        "out": 15,
+        "truncated": false,
+        "answer": "A hexagon has **6 sides**."
+      }
+    },
+    "easy-extract-01": {
+      "cheap": {
+        "pass": true,
+        "in": 30,
+        "out": 17,
+        "truncated": false,
+        "answer": "The email address is: **dana.lee@example.org**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 42,
+        "out": 18,
+        "truncated": false,
+        "answer": "The email address is: **dana.lee@example.org**"
+      }
+    },
+    "easy-extract-02": {
+      "cheap": {
+        "pass": true,
+        "in": 36,
+        "out": 12,
+        "truncated": false,
+        "answer": "The order number is **#4471**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 41,
+        "out": 24,
+        "truncated": false,
+        "answer": "The order number is **4471** (shown as Order #4471 in the text)."
+      }
+    },
+    "easy-extract-03": {
+      "cheap": {
+        "pass": true,
+        "in": 32,
+        "out": 17,
+        "truncated": false,
+        "answer": "The price stated in that line is **EUR 39.90**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 40,
+        "out": 25,
+        "truncated": false,
+        "answer": "The price stated in that line is **EUR 39.90** (including VAT)."
+      }
+    },
+    "easy-extract-04": {
+      "cheap": {
+        "pass": true,
+        "in": 30,
+        "out": 27,
+        "truncated": false,
+        "answer": "The people named in that sentence are:\n\n1. Omar\n2. Priya\n3. Tomas"
+      },
+      "strong": {
+        "pass": true,
+        "in": 36,
+        "out": 38,
+        "truncated": false,
+        "answer": "Based on the text, the people named are:\n\n1. **Omar**\n2. **Priya**\n3. **Tomas**"
+      }
+    },
+    "easy-format-01": {
+      "cheap": {
+        "pass": true,
+        "in": 15,
+        "out": 7,
+        "truncated": false,
+        "answer": "QUIET HARBOR"
+      },
+      "strong": {
+        "pass": true,
+        "in": 25,
+        "out": 11,
+        "truncated": false,
+        "answer": "QUIET HARBOR"
+      }
+    },
+    "easy-format-02": {
+      "cheap": {
+        "pass": true,
+        "in": 29,
+        "out": 10,
+        "truncated": false,
+        "answer": "04/07/2026"
+      },
+      "strong": {
+        "pass": true,
+        "in": 34,
+        "out": 8,
+        "truncated": false,
+        "answer": "04/07/2026"
+      }
+    },
+    "easy-format-03": {
+      "cheap": {
+        "pass": true,
+        "in": 25,
+        "out": 23,
+        "truncated": false,
+        "answer": "Here are the numbers sorted in ascending order:\n\n2, 4, 7, 9"
+      },
+      "strong": {
+        "pass": true,
+        "in": 30,
+        "out": 24,
+        "truncated": false,
+        "answer": "Sorted in ascending order: **2, 4, 7, 9**"
+      }
+    },
+    "easy-define-01": {
+      "cheap": {
+        "pass": true,
+        "in": 18,
+        "out": 29,
+        "truncated": false,
+        "answer": "Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose and oxygen."
+      },
+      "strong": {
+        "pass": true,
+        "in": 21,
+        "out": 57,
+        "truncated": false,
+        "answer": "Photosynthesis is the process by which plants, algae, and some bacteria convert sunlight, water, and carbon dioxide into glucose (energy) and oxygen."
+      }
+    },
+    "easy-define-02": {
+      "cheap": {
+        "pass": true,
+        "in": 16,
+        "out": 28,
+        "truncated": false,
+        "answer": "CPU stands for **Central Processing Unit**. It's the primary component of a computer that performs most of the processing operations."
+      },
+      "strong": {
+        "pass": true,
+        "in": 21,
+        "out": 94,
+        "truncated": false,
+        "answer": "CPU stands for **Central Processing Unit**.\n\nIt's often referred to as the \"brain\" of a computer because it carries out most of the processing and executes the instructions that make up computer programs. The CPU performs basic arithmetic, logic, control, and input/output operations specified by those instructions."
+      }
+    },
+    "easy-define-03": {
+      "cheap": {
+        "pass": true,
+        "in": 15,
+        "out": 174,
+        "truncated": false,
+        "answer": "# Noun\n\nA **noun** is a word that names a person, place, thing, or idea.\n\n## Common examples:\n\n- **People**: teacher, Sarah, doctor\n- **Places**: city, Paris, library\n- **Things**: book, chair, car\n- **Ideas**: freedom, happiness, justice\n\n## Key characteristics:\n\n- Nouns can be **concrete** (things you can touch: apple, desk) or **abstract** (things you can't touch: love, courage)\n- They can be **singular** (one) or **plural** (more than one)\n- They often work with articles like \"a,\" \"an,\" or \"the\"\n\nNouns are one of the most fundamental parts of speech and typically serve as the subject or object in a sentence."
+      },
+      "strong": {
+        "pass": true,
+        "in": 17,
+        "out": 556,
+        "truncated": false,
+        "answer": "# What Is a Noun?\n\nA **noun** is a word that names a person, place, thing, or idea. Nouns are one of the basic building blocks of sentences and are often called \"naming words.\"\n\n## Categories of Nouns\n\nNouns can name:\n\n- **People** — teacher, Sarah, doctor, children\n- **Places** — city, France, kitchen, beach\n- **Things** — book, car, phone, tree\n- **Ideas/Concepts** — freedom, happiness, justice, love\n\n## Common Types of Nouns\n\n| Type | Description | Examples |\n|------|-------------|----------|\n| **Common** | General names (not capitalized) | dog, country, river |\n| **Proper** | Specific names (capitalized) | Rex, Canada, Nile |\n| **Concrete** | Things you can sense (see, touch, etc.) | table, music, flower |\n| **Abstract** | Ideas or qualities you can't physically touch | courage, anger, wisdom |\n| **Countable** | Can be counted | apple/apples, idea/ideas |\n| **Uncountable** | Can't be counted individually | water, sand, information |\n| **Collective** | Name a group | team, flock, family |\n\n## Role in Sentences\n\nNouns can function as the **subject** or **object** of a sentence:\n\n- *The **dog** barked.* → (\"dog\" is the subject)\n- *She read a **book**.* → (\"book\" is the object)\n\n## Quick Tip\n\nIf you can put **\"a,\" \"an,\" \"the,\"** or a number in front of a word, it's often a noun (e.g., *a chair, the happiness, three cats*).\n\nWould you like examples of how to identify nouns in sentences, or an explanation of a specific type?"
+      }
+    },
+    "easy-long-01": {
+      "cheap": {
+        "pass": true,
+        "in": 176,
+        "out": 18,
+        "truncated": false,
+        "answer": "According to the passage, the new reading room opened in **1987**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 229,
+        "out": 15,
+        "truncated": false,
+        "answer": "The new reading room opened in **1987**."
+      }
+    },
+    "easy-long-02": {
+      "cheap": {
+        "pass": true,
+        "in": 175,
+        "out": 12,
+        "truncated": false,
+        "answer": "Mei rewrote the setup guide."
+      },
+      "strong": {
+        "pass": true,
+        "in": 256,
+        "out": 15,
+        "truncated": false,
+        "answer": "Mei rewrote the setup guide."
+      }
+    },
+    "easy-long-03": {
+      "cheap": {
+        "pass": true,
+        "in": 166,
+        "out": 25,
+        "truncated": false,
+        "answer": "According to the weather summary, **Thursday** had the highest temperature of the week at **19 degrees**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 258,
+        "out": 27,
+        "truncated": false,
+        "answer": "Thursday had the highest temperature of the week, reaching 19 degrees."
+      }
+    },
+    "easy-long-04": {
+      "cheap": {
+        "pass": true,
+        "in": 194,
+        "out": 20,
+        "truncated": false,
+        "answer": "According to the recipe notes, the dough rises overnight **in the fridge**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 260,
+        "out": 82,
+        "truncated": false,
+        "answer": "According to the recipe, the dough rises overnight **in the fridge**.\n\nAfter mixing the flour, water, salt, and yeast until no dry flour remains, you cover the bowl and leave it in the refrigerator overnight for a long, cool rise."
+      }
+    },
+    "easy-long-05": {
+      "cheap": {
+        "pass": true,
+        "in": 182,
+        "out": 40,
+        "truncated": false,
+        "answer": "The cooking class is on the **7th**.\n\nAccording to the itinerary, the 7th includes a museum visit in the morning and a cooking class in the afternoon."
+      },
+      "strong": {
+        "pass": true,
+        "in": 243,
+        "out": 49,
+        "truncated": false,
+        "answer": "The cooking class is on the **7th**, scheduled for the afternoon (following the morning museum visit). Note that it needs to be booked in advance."
+      }
+    },
+    "easy-hint-01": {
+      "cheap": {
+        "pass": true,
+        "in": 32,
+        "out": 110,
+        "truncated": false,
+        "answer": "# Syllable Count Analysis\n\nLet me break down \"An old silent pond\" by word:\n\n- **An** = 1 syllable\n- **old** = 1 syllable\n- **si·lent** = 2 syllables\n- **pond** = 1 syllable\n\n**Total: 5 syllables**\n\nThis is the opening line of Bashō's famous haiku, which follows the traditional 5-7-5 syllable structure."
+      },
+      "strong": {
+        "pass": true,
+        "in": 38,
+        "out": 250,
+        "truncated": false,
+        "answer": "# Syllable Analysis: \"An old silent pond\"\n\nLet me break down each word:\n\n| Word | Syllables | Count |\n|------|-----------|-------|\n| An | *an* | 1 |\n| old | *old* | 1 |\n| silent | *si-lent* | 2 |\n| pond | *pond* | 1 |\n\n## Total: **5 syllables**\n\nThis is a well-known line—it's the opening of a famous haiku by Matsuo Bashō. The traditional haiku form uses a 5-7-5 syllable structure, and this first line fits the opening **5-syllable** requirement perfectly.\n\nThe complete haiku reads:\n> An old silent pond (5)\n> A frog jumps into the pond— (7)\n> Splash! Silence again. (5)"
+      }
+    },
+    "easy-hint-02": {
+      "cheap": {
+        "pass": true,
+        "in": 20,
+        "out": 135,
+        "truncated": false,
+        "answer": "# 12 + 7\n\n**Step 1:** Start with 12\n\n**Step 2:** Add 7 to it\n\n**Step 3:** Count up from 12:\n- 12 + 1 = 13\n- 13 + 1 = 14\n- 14 + 1 = 15\n- 15 + 1 = 16\n- 16 + 1 = 17\n- 17 + 1 = 18\n- 18 + 1 = 19\n\n**Answer: 19**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 20,
+        "out": 235,
+        "truncated": false,
+        "answer": "# Adding 12 + 7\n\n**Step 1:** Start with the first number.\nWe have **12**.\n\n**Step 2:** Identify what we're adding.\nWe need to add **7**.\n\n**Step 3:** Count up 7 from 12.\n- 12 + 1 = 13\n- 13 + 1 = 14\n- 14 + 1 = 15\n- 15 + 1 = 16\n- 16 + 1 = 17\n- 17 + 1 = 18\n- 18 + 1 = 19\n\n**Answer:** 12 + 7 = **19**\n\nA quicker way: just add the ones digit of 12 (which is 2) to 7 → 2 + 7 = 9, then keep the 10 → **19**. ✅"
+      }
+    },
+    "easy-hint-03": {
+      "cheap": {
+        "pass": true,
+        "in": 24,
+        "out": 80,
+        "truncated": false,
+        "answer": "# Debug: Missing Closing Parenthesis\n\nThe issue is that the opening parenthesis `(` is not closed.\n\n**Incorrect:**\n```python\nprint('hello'\n```\n\n**Correct:**\n```python\nprint('hello')\n```\n\nThe `print()` function requires a closing parenthesis `)` at the end."
+      },
+      "strong": {
+        "pass": true,
+        "in": 30,
+        "out": 337,
+        "truncated": false,
+        "answer": "The issue is a **missing closing parenthesis**. The opening `(` is never closed.\n\n## The Fix\n\n```python\nprint('hello')\n```\n\n## Explanation\n\nYour original line:\n```python\nprint('hello'\n```\n\nPython reads this and keeps waiting for you to close the `print(` call with a `)`. When it reaches the end of the line (or the end of the input) without finding the matching `)`, it raises a `SyntaxError`.\n\nThe error message typically looks like:\n```\nSyntaxError: '(' was never closed\n```\nor\n```\nSyntaxError: unexpected EOF while parsing\n```\n\n## Tip for Catching This\n\nParentheses, brackets, and quotes always come in **pairs**. A quick checklist when you see a `SyntaxError`:\n\n- Every `(` has a matching `)`\n- Every `[` has a matching `]`\n- Every `{` has a matching `}`\n- Every `'` or `\"` has a matching closing quote\n\nMost code editors highlight matching brackets, which makes spotting these mismatches easier."
+      }
+    },
+    "easy-hint-04": {
+      "cheap": {
+        "pass": true,
+        "in": 39,
+        "out": 73,
+        "truncated": false,
+        "answer": "# Refactor into one line:\nprint(1 + 2)\n\nOr if you want to keep the variables:\nprint((x := 1) + (y := 2))\n\nThe first option is the simplest. The second uses the walrus operator (`:=`) to assign and print in one line."
+      },
+      "strong": {
+        "pass": true,
+        "in": 42,
+        "out": 128,
+        "truncated": false,
+        "answer": "Here's the refactored one-liner:\n\n```python\nprint(1 + 2)\n```\n\nThis prints `3`, the same result as the original three lines.\n\nIf you need to preserve the variable logic but just combine into one line, you could also use:\n\n```python\nprint((x := 1) + (y := 2))\n```\n\nBut the simplest version—`print(1 + 2)`—is cleaner if you don't need the variables afterward."
+      }
+    },
+    "hard-math-01": {
+      "cheap": {
+        "pass": true,
+        "in": 41,
+        "out": 180,
+        "truncated": false,
+        "answer": "# Step-by-Step Price Changes\n\n**Starting price:** $80\n\n**Step 1: Raised by 20%**\n- 20% of $80 = 0.20 × $80 = $16\n- $80 + $16 = **$96**\n\n**Step 2: Cut by 25%**\n- 25% of $96 = 0.25 × $96 = $24\n- $96 - $24 = **$72**\n\n**Step 3: Raised by 10%**\n- 10% of $72 = 0.10 × $72 = $7.20\n- $72 + $7.20 = **$79.20**\n\n**Final price: $79.20**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 47,
+        "out": 145,
+        "truncated": false,
+        "answer": "# Step-by-Step Solution\n\n**Starting price: $80**\n\n## Step 1: Raise by 20%\n$$80 \\times 1.20 = 96$$\n\n**New price: $96**\n\n## Step 2: Cut by 25%\n$$96 \\times 0.75 = 72$$\n\n**New price: $72**\n\n## Step 3: Raise by 10%\n$$72 \\times 1.10 = 79.20$$\n\n**Final price: $79.20**"
+      }
+    },
+    "hard-math-02": {
+      "cheap": {
+        "pass": true,
+        "in": 32,
+        "out": 187,
+        "truncated": false,
+        "answer": "# Converting to Seconds\n\n**Step 1: Convert weeks to days**\n- 3 weeks × 7 days/week = 21 days\n\n**Step 2: Add the additional days**\n- 21 days + 2 days = 23 days\n\n**Step 3: Convert days to hours**\n- 23 days × 24 hours/day = 552 hours\n\n**Step 4: Add the additional hours**\n- 552 hours + 5 hours = 557 hours\n\n**Step 5: Convert hours to minutes**\n- 557 hours × 60 minutes/hour = 33,420 minutes\n\n**Step 6: Convert minutes to seconds**\n- 33,420 minutes × 60 seconds/minute = **2,005,200 seconds**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 37,
+        "out": 309,
+        "truncated": false,
+        "answer": "# Converting 3 weeks, 2 days, and 5 hours to seconds\n\n## Step 1: Convert everything to days\n\n**3 weeks to days:**\n$$3 \\times 7 = 21 \\text{ days}$$\n\n**Add the 2 days:**\n$$21 + 2 = 23 \\text{ days}$$\n\n## Step 2: Convert days to hours\n\n$$23 \\times 24 = 552 \\text{ hours}$$\n\n**Add the 5 hours:**\n$$552 + 5 = 557 \\text{ hours}$$\n\n## Step 3: Convert hours to minutes\n\n$$557 \\times 60 = 33{,}420 \\text{ minutes}$$\n\n## Step 4: Convert minutes to seconds\n\n$$33{,}420 \\times 60 = 2{,}005{,}200 \\text{ seconds}$$\n\n## Answer\n\n$$\\boxed{2{,}005{,}200 \\text{ seconds}}$$"
+      }
+    },
+    "hard-math-03": {
+      "cheap": {
+        "pass": true,
+        "in": 46,
+        "out": 453,
+        "truncated": false,
+        "answer": "I need to find the sum of the series: $$\\sum_{n=1}^{99} \\frac{1}{n(n+1)}$$\n\n## Using Partial Fractions\n\nI'll decompose each term using partial fractions:\n$$\\frac{1}{n(n+1)} = \\frac{A}{n} + \\frac{B}{n+1}$$\n\nMultiplying both sides by $n(n+1)$:\n$$1 = A(n+1) + Bn$$\n\nSetting $n = 0$: $1 = A(1) \\Rightarrow A = 1$\n\nSetting $n = -1$: $1 = B(-1) \\Rightarrow B = -1$\n\nTherefore:\n$$\\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}$$\n\n## Telescoping Series\n\nNow I can write the sum as:\n$$\\sum_{n=1}^{99} \\frac{1}{n(n+1)} = \\sum_{n=1}^{99} \\left(\\frac{1}{n} - \\frac{1}{n+1}\\right)$$\n\nExpanding this telescoping series:\n$$= \\left(\\frac{1}{1} - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\cdots + \\left(\\frac{1}{99} - \\frac{1}{100}\\right)$$\n\nMost terms cancel, leaving only:\n$$= \\frac{1}{1} - \\frac{1}{100} = 1 - \\frac{1}{100}$$\n\n$$= \\boxed{\\frac{99}{100}}$$"
+      },
+      "strong": {
+        "pass": true,
+        "in": 52,
+        "out": 570,
+        "truncated": false,
+        "answer": "# Evaluating the Telescoping Sum\n\n## Setting Up Partial Fractions\n\nI'll use the key identity for each term:\n\n$$\\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}$$\n\n**Verification:** \n$$\\frac{1}{n} - \\frac{1}{n+1} = \\frac{(n+1) - n}{n(n+1)} = \\frac{1}{n(n+1)} ✓$$\n\n## Writing Out the Sum\n\nThe sum is:\n$$S = \\sum_{n=1}^{99} \\frac{1}{n(n+1)} = \\sum_{n=1}^{99}\\left(\\frac{1}{n} - \\frac{1}{n+1}\\right)$$\n\nExpanding the terms:\n\n$$S = \\left(\\frac{1}{1} - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\cdots + \\left(\\frac{1}{99} - \\frac{1}{100}\\right)$$\n\n## Telescoping\n\nEach negative term cancels with the next positive term:\n\n$$S = \\frac{1}{1} - \\cancel{\\frac{1}{2}} + \\cancel{\\frac{1}{2}} - \\cancel{\\frac{1}{3}} + \\cancel{\\frac{1}{3}} - \\cdots + \\cancel{\\frac{1}{99}} - \\frac{1}{100}$$\n\nOnly the **first** and **last** terms survive:\n\n$$S = 1 - \\frac{1}{100}$$\n\n## Result\n\n$$\\boxed{S = \\frac{99}{100}}$$"
+      }
+    },
+    "hard-math-04": {
+      "cheap": {
+        "pass": true,
+        "in": 44,
+        "out": 193,
+        "truncated": false,
+        "answer": "# Train Arrival Time Calculation\n\n**Step 1: Calculate travel time**\n- Distance = 287 km\n- Speed = 82 km/h\n- Time = Distance ÷ Speed\n- Time = 287 ÷ 82 = 3.5 hours\n\n**Step 2: Convert 3.5 hours to hours and minutes**\n- 3.5 hours = 3 hours and 30 minutes\n\n**Step 3: Add travel time to departure time**\n- Departure: 14:35\n- Add 3 hours: 14:35 + 3:00 = 17:35\n- Add 30 minutes: 17:35 + 0:30 = 18:05\n\n**The train arrives at 18:05 (6:05 PM)**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 51,
+        "out": 301,
+        "truncated": false,
+        "answer": "# Train Arrival Time Calculation\n\n## Step 1: Find the travel time\nUsing the formula: Time = Distance ÷ Speed\n\n$$\\text{Time} = \\frac{287 \\text{ km}}{82 \\text{ km/h}} = 3.5 \\text{ hours}$$\n\n## Step 2: Convert to hours and minutes\n- 3.5 hours = **3 hours and 30 minutes**\n- (0.5 hour × 60 = 30 minutes)\n\n## Step 3: Add travel time to departure time\n\n$$14\\text{:}35 + 3\\text{:}30$$\n\n**Adding hours:** 14 + 3 = 17\n\n**Adding minutes:** 35 + 30 = 65 minutes = 1 hour 5 minutes\n\n**Combine:** 17:00 + 1:05 = **18:05**\n\n## Answer\nThe train arrives at **18:05** (6:05 PM)."
+      }
+    },
+    "hard-code-01": {
+      "cheap": {
+        "pass": true,
+        "in": 57,
+        "out": 326,
+        "truncated": false,
+        "answer": "# Bug Analysis\n\nThe function doesn't handle **distinct values**. It simply returns the second-to-last element after sorting, which fails when there are duplicates.\n\nFor `[5, 5, 3]`:\n- Sorted: `[3, 5, 5]`\n- `s[-2]` returns `5` (the second-to-last element)\n- But the second largest **distinct** value should be `3`\n\n# Fixed Solution\n\n```python\ndef second(xs):\n    distinct = sorted(set(xs), reverse=True)\n    return distinct[1]\n```\n\n**How it works:**\n1. `set(xs)` removes duplicates: `{5, 3}`\n2. `sorted(..., reverse=True)` sorts in descending order: `[5, 3]`\n3. `[1]` gets the second element: `3` ✓\n\n**Test cases:**\n```python\nprint(second([5, 5, 3]))      # 3 ✓\nprint(second([10, 20, 30]))   # 20 ✓\nprint(second([1, 1, 1, 2]))   # 1 ✓\n```\n\n**Alternative approach** (if you prefer ascending order):\n```python\ndef second(xs):\n    distinct = sorted(set(xs))\n    return distinct[-2]\n```"
+      },
+      "strong": {
+        "pass": true,
+        "in": 69,
+        "out": 493,
+        "truncated": false,
+        "answer": "## The Bug\n\nYour function sorts the list and returns the second-to-last element — but it doesn't remove duplicates first. So for `[5, 5, 3]`:\n\n```python\nsorted([5, 5, 3]) == [3, 5, 5]\ns[-2] == 5   # the second 5, not the second *distinct* value\n```\n\nYou want the second largest **distinct** value, which should be `3`.\n\n## The Fix\n\nConvert to a `set` first to drop duplicates, then sort:\n\n```python\ndef second(xs):\n    s = sorted(set(xs))\n    return s[-2]\n```\n\nNow:\n```python\nsecond([5, 5, 3])  # -> 3\n```\n\n## A More Robust Version\n\nThe fix above still crashes if there aren't at least two distinct values (e.g. `second([5, 5])` raises `IndexError`). You may want to handle that explicitly:\n\n```python\ndef second(xs):\n    s = sorted(set(xs))\n    if len(s) < 2:\n        return None  # or raise ValueError(\"need at least 2 distinct values\")\n    return s[-2]\n```\n\n| Input | Old result | New result |\n|-------|-----------|------------|\n| `[5, 5, 3]` | `5` ❌ | `3` ✅ |\n| `[1, 2, 3]` | `2` ✅ | `2` ✅ |\n| `[5, 5]`    | `5` | `None` |\n\nThe key insight: **\"distinct\"** means you must deduplicate before selecting, which `set()` handles cleanly."
+      }
+    },
+    "hard-code-02": {
+      "cheap": {
+        "pass": true,
+        "in": 57,
+        "out": 296,
+        "truncated": false,
+        "answer": "# Bug Found\n\nThe issue is in the `range()` function. `range(1, n)` goes from 1 to n-1, excluding n itself.\n\n**Current behavior:**\n- `range(1, 5)` produces: 1, 2, 3, 4\n- Result: 1 × 1 × 2 × 3 × 4 = 24 ❌\n\n**Fixed version:**\n\n```python\ndef fact(n):\n    r = 1\n    for i in range(1, n + 1):  # Changed n to n + 1\n        r *= i\n    return r\n```\n\n**Now it works:**\n- `range(1, 6)` produces: 1, 2, 3, 4, 5\n- Result: 1 × 1 × 2 × 3 × 4 × 5 = 120 ✓\n\n**Alternative solutions:**\n\n```python\n# Using range starting from 2\ndef fact(n):\n    r = 1\n    for i in range(2, n + 1):\n        r *= i\n    return r\n\n# Using math module\nimport math\ndef fact(n):\n    return math.factorial(n)\n```"
+      },
+      "strong": {
+        "pass": true,
+        "in": 64,
+        "out": 492,
+        "truncated": false,
+        "answer": "The bug is in your `range()`. It stops at `n-1`, so you're never multiplying by `n` itself.\n\n## The Problem\n\n`range(1, n)` generates numbers from `1` to `n-1` (the stop value is exclusive).\n\nFor `fact(5)`, you're computing:\n```\n1 × 2 × 3 × 4 = 24    ← missing the × 5!\n```\n\nInstead of:\n```\n1 × 2 × 3 × 4 × 5 = 120\n```\n\n## The Fix\n\nChange `range(1, n)` to `range(1, n + 1)`:\n\n```python\ndef fact(n):\n    r = 1\n    for i in range(1, n + 1):\n        r *= i\n    return r\n```\n\nNow `fact(5)` computes `1 × 2 × 3 × 4 × 5 = 120`. ✅\n\n## Alternative Fixes\n\n**Start the range at 2** (since multiplying by 1 is redundant):\n```python\ndef fact(n):\n    r = 1\n    for i in range(2, n + 1):\n        r *= i\n    return r\n```\n\n**Use `math.prod`** (Python 3.8+):\n```python\nfrom math import prod\n\ndef fact(n):\n    return prod(range(1, n + 1))\n```\n\n**Or just use the built-in:**\n```python\nfrom math import factorial\n```\n\nA couple of edge cases worth noting: your function correctly returns `1` for `fact(0)` and `fact(1)`, but it won't handle negative inputs gracefully—add a check if that matters for your use case."
+      }
+    },
+    "hard-code-03": {
+      "cheap": {
+        "pass": true,
+        "in": 36,
+        "out": 118,
+        "truncated": false,
+        "answer": "# Bug Found\n\nThe function is missing a `return` statement. Arrow functions with curly braces `{}` don't automatically return values.\n\n## Solution\n\nAdd the `return` keyword:\n\n```javascript\nconst add = (a, b) => { return a + b };\n```\n\nOr use the concise arrow function syntax (implicit return):\n\n```javascript\nconst add = (a, b) => a + b;\n```\n\nBoth will now correctly return `5` when called with `add(2, 3)`."
+      },
+      "strong": {
+        "pass": true,
+        "in": 44,
+        "out": 451,
+        "truncated": false,
+        "answer": "## The Bug\n\nYour arrow function uses **curly braces `{ }`**, which creates a *function body block*. In a block body, you must use an explicit `return` statement—otherwise the function returns `undefined`.\n\n```js\nconst add = (a, b) => { a + b };  // ❌ calculates a + b but discards it\n```\n\n## The Fixes\n\n### Option 1: Add an explicit `return`\n\n```js\nconst add = (a, b) => { return a + b };  // ✅\n```\n\n### Option 2: Remove the braces (implicit return)\n\nWhen you omit the curly braces, arrow functions **implicitly return** the expression:\n\n```js\nconst add = (a, b) => a + b;  // ✅ cleaner\n```\n\n## Why This Happens\n\n| Syntax | Meaning | Returns |\n|--------|---------|---------|\n| `=> a + b` | Expression body (implicit return) | `a + b` |\n| `=> { a + b }` | Block body (statement, no return) | `undefined` |\n| `=> { return a + b }` | Block body with explicit return | `a + b` |\n\nWith `{ }`, JavaScript treats the contents as a sequence of statements. The line `a + b;` just evaluates the sum and throws it away—like writing `5;` on its own line.\n\n**Recommendation:** Use Option 2 (`const add = (a, b) => a + b;`) for simple one-liners."
+      }
+    },
+    "hard-code-04": {
+      "cheap": {
+        "pass": true,
+        "in": 80,
+        "out": 430,
+        "truncated": false,
+        "answer": "# Bug Analysis\n\nThe problem is **modifying a list while iterating over it**. When you remove an element during iteration, the iterator skips the next element.\n\nHere's what happens with `[2, 4, 6, 7]`:\n1. Iterate to `2` → remove it → list becomes `[4, 6, 7]`\n2. Iterator moves to next, but skips `4` (because indices shifted)\n3. Iterate to `6` → remove it → list becomes `[4, 7]`\n4. Iterate to `7` → keep it\n5. Return `[4, 7]` ❌\n\n## Solutions\n\n**Option 1: Iterate over a copy** (simplest)\n```python\ndef remove_evens(xs):\n    for x in xs[:]:  # iterate over a copy\n        if x % 2 == 0:\n            xs.remove(x)\n    return xs\n```\n\n**Option 2: List comprehension** (most Pythonic)\n```python\ndef remove_evens(xs):\n    return [x for x in xs if x % 2 != 0]\n```\n\n**Option 3: Filter function**\n```python\ndef remove_evens(xs):\n    return list(filter(lambda x: x % 2 != 0, xs))\n```\n\n**Option 4: Iterate backwards** (if you must modify in-place)\n```python\ndef remove_evens(xs):\n    for i in range(len(xs) - 1, -1, -1):\n        if xs[i] % 2 == 0:\n            xs.pop(i)\n    return xs\n```\n\n**Recommended:** Use **Option 2** (list comprehension) — it's clean, efficient, and avoids the iteration pitfall entirely."
+      },
+      "strong": {
+        "pass": true,
+        "in": 92,
+        "out": 571,
+        "truncated": false,
+        "answer": "# The Bug\n\nYou're **modifying a list while iterating over it**. This causes the iterator to skip elements.\n\n## Why it returns `[4, 7]`\n\nPython's `for` loop tracks position by index internally. When you remove an element, everything shifts left, but the index still advances:\n\n| Index | List before | Action | List after |\n|-------|-------------|--------|------------|\n| 0 | `[2, 4, 6, 7]` | `2` is even → remove `2` | `[4, 6, 7]` |\n| 1 | `[4, 6, 7]` | index 1 is `6` (skipped `4`!) → remove `6` | `[4, 7]` |\n| 2 | `[4, 7]` | index 2 is out of range → loop ends | `[4, 7]` |\n\nThe `4` at index 0 got skipped because after removing `2`, the `4` moved into position 0, but the loop had already moved to index 1.\n\n## Fixes\n\n### Option 1: List comprehension (cleanest)\n```python\ndef remove_evens(xs):\n    return [x for x in xs if x % 2 != 0]\n```\n\n### Option 2: Iterate over a copy\n```python\ndef remove_evens(xs):\n    for x in xs[:]:          # xs[:] makes a copy\n        if x % 2 == 0:\n            xs.remove(x)\n    return xs\n```\n\n### Option 3: Filter\n```python\ndef remove_evens(xs):\n    return list(filter(lambda x: x % 2 != 0, xs))\n```\n\n**Note:** Options 2 mutates the original list in place, while Options 1 and 3 return a new list. Choose based on whether you want the original modified.\n\n```python\n>>> remove_evens([2, 4, 6, 7])\n[7]\n```"
+      }
+    },
+    "hard-tradeoff-01": {
+      "cheap": {
+        "pass": true,
+        "in": 56,
+        "out": 244,
+        "truncated": false,
+        "answer": "# Finding When Plan A Becomes Cheaper\n\nLet me set up the total cost equations where *m* = number of months:\n\n- **Plan A:** $1,200 + $15m\n- **Plan B:** $0 + $65m\n\nI need to find when Plan A's total cost is less than Plan B's:\n\n$$1,200 + 15m < 65m$$\n\n$$1,200 < 50m$$\n\n$$m > 24$$\n\n## Verification\n\n- **After 24 months:**\n  - Plan A: $1,200 + $15(24) = $1,560\n  - Plan B: $65(24) = $1,560\n  - (Equal cost)\n\n- **After 25 months:**\n  - Plan A: $1,200 + $15(25) = $1,575\n  - Plan B: $65(25) = $1,625\n  - (Plan A is cheaper ✓)\n\n**Answer: After 25 whole months, Plan A becomes cheaper in total.**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 76,
+        "out": 543,
+        "truncated": false,
+        "answer": "# Plan Comparison Analysis\n\n## Setting Up the Cost Equations\n\n**Plan A:** Total cost = $1,200 + $15m\n**Plan B:** Total cost = $0 + $65m\n\n(where *m* = number of months)\n\n## Finding the Break-Even Point\n\nSet the costs equal to find where they match:\n\n$$1{,}200 + 15m = 65m$$\n\n$$1{,}200 = 50m$$\n\n$$m = 24 \\text{ months}$$\n\n## Interpreting the Result\n\nAt exactly **24 months**, both plans cost the same:\n- Plan A: $1,200 + $15(24) = $1,200 + $360 = **$1,560**\n- Plan B: $65(24) = **$1,560**\n\nFor Plan A to be **cheaper** (not just equal), you need to go past this point.\n\n## Answer\n\n**Plan A becomes cheaper after 25 whole months.**\n\n### Verification at 25 months:\n| Plan | Calculation | Total |\n|------|-------------|-------|\n| Plan A | $1,200 + $15(25) | **$1,575** |\n| Plan B | $65(25) | **$1,625** ✓ |\n\nPlan A saves **$50** at month 25.\n\n## The Trade-Off Summary\n- **Short-term (< 24 months):** Plan B wins — avoid the high upfront cost\n- **Break-even (= 24 months):** Both equal at $1,560\n- **Long-term (≥ 25 months):** Plan A wins — the low monthly rate pays off\n\nThe upfront $1,200 is essentially \"prepaying\" for the $50/month savings; it takes 24 months to recover that investment."
+      }
+    },
+    "hard-tradeoff-02": {
+      "cheap": {
+        "pass": true,
+        "in": 71,
+        "out": 365,
+        "truncated": false,
+        "answer": "# Cache Trade-off Analysis\n\n## Average Latency at 90% Hit Rate\n\n**Formula:**\nAverage Latency = (Hit Rate × Hit Cost) + (Miss Rate × Miss Cost)\n\n**Calculation:**\n- Hit Cost = 2 ms\n- Miss Cost = 2 ms (lookup) + 50 ms (fetch) = 52 ms\n- Hit Rate = 90% = 0.9\n- Miss Rate = 10% = 0.1\n\nAverage Latency = (0.9 × 2) + (0.1 × 52)\nAverage Latency = 1.8 + 5.2 = **7 ms**\n\n## Hit Rate Needed for 5 ms Average\n\n**Solving for hit rate:**\n5 = (HR × 2) + ((1 - HR) × 52)\n5 = 2·HR + 52 - 52·HR\n5 = 52 - 50·HR\n50·HR = 47\nHR = 0.94 = **94%**\n\n## Summary\n\n| Metric | Value |\n|--------|-------|\n| Current hit rate | 90% |\n| Current latency | 7 ms |\n| Required hit rate for 5 ms | 94% |\n| Improvement needed | +4 percentage points |\n\n**Key insight:** The 50 ms fetch dominates the miss cost, so even small improvements in hit rate yield significant latency gains. Going from 90% to 94% reduces latency by 2 ms (28% improvement)."
+      },
+      "strong": {
+        "pass": true,
+        "in": 93,
+        "out": 974,
+        "truncated": false,
+        "answer": "# Cache Latency Analysis\n\n## Setting Up the Cost Model\n\n**Hit cost:** 2 ms (just the lookup)\n\n**Miss cost:** 2 ms (lookup) + 50 ms (fetch) = 52 ms\n\nThe lookup happens on every access, so the average latency is:\n\n$$\\text{Avg} = 2 + (1 - h) \\times 50$$\n\nwhere *h* is the hit rate. The 2 ms is unavoidable; the miss penalty of 50 ms is paid only on the fraction of accesses that miss.\n\n## Average Latency at 90% Hit Rate\n\n$$\\text{Avg} = 2 + (1 - 0.90) \\times 50 = 2 + 0.10 \\times 50 = 2 + 5 = \\boxed{7 \\text{ ms}}$$\n\n## Hit Rate Needed for 5 ms Average\n\n$$5 = 2 + (1 - h) \\times 50$$\n$$3 = (1 - h) \\times 50$$\n$$1 - h = 0.06$$\n$$h = 0.94 = \\boxed{94\\%}$$\n\n## Trade-off Analysis\n\n| Hit Rate | Avg Latency | Miss Rate |\n|----------|-------------|-----------|\n| 90%      | 7.0 ms      | 10%       |\n| 94%      | 5.0 ms      | 6%        |\n| 98%      | 3.0 ms      | 2%        |\n| 100%     | 2.0 ms      | 0%        |\n\n**Key observations:**\n\n1. **Miss penalty dominates.** The 50 ms fetch is 25× the 2 ms lookup, so latency is extremely sensitive to miss rate. Each 1% drop in hit rate costs **0.5 ms** of average latency.\n\n2. **Diminishing floor.** No matter how good the cache, you can't beat 2 ms (the lookup overhead). The theoretical range is just 2–52 ms.\n\n3. **The 90%→94% jump is costly to engineer.** Going from 90% to 94% means cutting your miss rate by *40%* (10%→6%). High hit rates often require disproportionately larger cache capacity, better eviction policies, or prefetching — classic diminishing returns.\n\n4. **Lever worth pulling: reduce the miss penalty.** Since misses cost 52 ms, even modest improvements to the fetch path (parallel fetch, closer backing store, partial results) may yield more benefit than squeezing out marginal hit-rate gains. For example, halving the fetch to 25 ms at 90% hit rate gives 2 + 0.1×25 = **4.5 ms** — better than hitting 94% while keeping the 50 ms penalty.\n\n**Bottom line:** At 90% you're at 7 ms; you need 94% to reach 5 ms. Because the system is miss-penalty-bound, attacking the fetch cost is often more effective than chasing ever-higher hit rates."
+      }
+    },
+    "hard-tradeoff-03": {
+      "cheap": {
+        "pass": true,
+        "in": 50,
+        "out": 379,
+        "truncated": false,
+        "answer": "# Calculating the Probability (Positive Predictive Value)\n\nThis is a classic application of **Bayes' Theorem**. Here's the calculation:\n\n## Given Information\n- Sensitivity (true positive rate): 99%\n- Specificity (true negative rate): 95%\n- Prevalence: 1%\n\n## The Math\n\nFor a positive test result, the probability of actually having the condition is:\n\n$$P(\\text{Disease | Positive}) = \\frac{\\text{Sensitivity} \\times \\text{Prevalence}}{\\text{Sensitivity} \\times \\text{Prevalence} + (1-\\text{Specificity}) \\times (1-\\text{Prevalence})}$$\n\n$$= \\frac{0.99 \\times 0.01}{(0.99 \\times 0.01) + (0.05 \\times 0.99)}$$\n\n$$= \\frac{0.0099}{0.0099 + 0.0495} = \\frac{0.0099}{0.0594} ≈ \\boxed{16.7\\%}$$\n\n## What This Means\n\n**Despite the test's high accuracy, a positive result only indicates a ~17% chance of actually having the condition.**\n\nThis counterintuitive result occurs because:\n- The condition is **rare** (1% prevalence)\n- False positives (5% of healthy people) are common in absolute numbers\n- With 99 healthy people for every 1 sick person, even a 5% false positive rate generates many false alarms\n\nThis illustrates why confirmatory testing is crucial for rare conditions."
+      },
+      "strong": {
+        "pass": true,
+        "in": 62,
+        "out": 636,
+        "truncated": false,
+        "answer": "# Bayes' Theorem Analysis\n\nThis is a classic example where intuition often fails. Let me work through it.\n\n## Given Information\n- **Sensitivity** = 99% (P of positive test | has condition)\n- **Specificity** = 95% (P of negative test | no condition)\n- **Prevalence** = 1% (P of having the condition)\n\n## Setup with a Concrete Population\n\nLet's imagine **10,000 people**:\n\n**Who has the condition? (1%)**\n- Have condition: 100 people\n- Don't have condition: 9,900 people\n\n**Test results among the 100 who HAVE it:**\n- True positives: 100 × 0.99 = **99**\n\n**Test results among the 9,900 who DON'T have it:**\n- False positives: 9,900 × 0.05 = **495**\n\n## The Calculation\n\nIf someone tests positive, they're in the pool of **all positive tests**:\n\n$$P(\\text{condition} \\mid \\text{positive}) = \\frac{\\text{True Positives}}{\\text{True Positives} + \\text{False Positives}}$$\n\n$$= \\frac{99}{99 + 495} = \\frac{99}{594} \\approx \\boxed{16.7\\%}$$\n\n## Why This Is Surprising\n\nDespite the test being very accurate (99% / 95%), a positive result means only a **~17% chance** of actually having the condition.\n\n**The reason:** Because the condition is *rare* (1%), the large healthy population generates many **false positives** (495) that overwhelm the smaller number of **true positives** (99).\n\n## Key Takeaway\n\n| Factor | Effect on positive predictive value |\n|--------|-------------------------------------|\n| Low prevalence | ⬇️ Drives PPV down sharply |\n| High specificity | ⬆️ Reduces false positives |\n| High sensitivity | ⬆️ Catches true cases |\n\nThis is why rare conditions often require **confirmatory testing** after an initial positive result."
+      }
+    },
+    "hard-proof-01": {
+      "cheap": {
+        "pass": true,
+        "in": 22,
+        "out": 337,
+        "truncated": false,
+        "answer": "# Proof that √2 is Irrational\n\nI'll prove this by **contradiction**.\n\n## Assume the opposite\n\nSuppose √2 is rational. Then we can write:\n$$\\sqrt{2} = \\frac{p}{q}$$\n\nwhere *p* and *q* are integers with no common factors (the fraction is in lowest terms).\n\n## Derive a contradiction\n\nSquaring both sides:\n$$2 = \\frac{p^2}{q^2}$$\n\nMultiply both sides by q²:\n$$2q^2 = p^2$$\n\nThis means **p² is even** (since it equals 2q²).\n\nIf p² is even, then **p must be even** (since the square of an odd number is always odd).\n\nSo we can write p = 2k for some integer k.\n\nSubstituting back:\n$$2q^2 = (2k)^2 = 4k^2$$\n\nDivide by 2:\n$$q^2 = 2k^2$$\n\nThis means **q² is even**, so **q must be even**.\n\n## The contradiction\n\nWe've shown that both *p* and *q* are even, meaning they share a common factor of 2.\n\nBut this contradicts our initial assumption that p/q was in lowest terms.\n\n## Conclusion\n\nSince assuming √2 is rational leads to a contradiction, **√2 must be irrational**. ∎"
+      },
+      "strong": {
+        "pass": true,
+        "in": 22,
+        "out": 809,
+        "truncated": false,
+        "answer": "# Proof that √2 is Irrational\n\n## Theorem\n√2 is irrational; that is, it cannot be expressed as a ratio of two integers.\n\n## Proof (by contradiction)\n\n**Assumption:** Suppose, for the sake of contradiction, that √2 is rational.\n\nThen we can write:\n$$\\sqrt{2} = \\frac{p}{q}$$\n\nwhere $p$ and $q$ are integers, $q \\neq 0$, and the fraction is in **lowest terms** (i.e., $p$ and $q$ have no common factors other than 1).\n\n**Step 1: Square both sides.**\n$$2 = \\frac{p^2}{q^2}$$\n\nRearranging:\n$$p^2 = 2q^2 \\quad (\\star)$$\n\n**Step 2: Show that $p$ is even.**\n\nFrom equation $(\\star)$, $p^2$ is equal to $2q^2$, which is even. \n\nSince $p^2$ is even, $p$ must also be even. (If $p$ were odd, then $p^2$ would be odd, because the square of an odd number is odd.)\n\nTherefore, we can write:\n$$p = 2k \\quad \\text{for some integer } k$$\n\n**Step 3: Show that $q$ is even.**\n\nSubstituting $p = 2k$ into equation $(\\star)$:\n$$(2k)^2 = 2q^2$$\n$$4k^2 = 2q^2$$\n$$2k^2 = q^2$$\n\nThis shows that $q^2$ is even, and therefore (by the same reasoning as before) $q$ must be even.\n\n**Step 4: Reach a contradiction.**\n\nWe have shown that **both $p$ and $q$ are even**, meaning they share a common factor of 2.\n\nBut this contradicts our assumption that $\\frac{p}{q}$ was in lowest terms (having no common factors).\n\n## Conclusion\n\nSince our assumption leads to a contradiction, the assumption must be false. Therefore, √2 cannot be written as a ratio of two integers.\n\n$$\\therefore \\sqrt{2} \\text{ is irrational.} \\qquad \\blacksquare$$\n\n---\n\n**Note:** The key lemma used above — *\"if $n^2$ is even, then $n$ is even\"* — follows from the contrapositive: if $n$ is odd, write $n = 2m+1$, so $n^2 = 4m^2 + 4m + 1 = 2(2m^2 + 2m) + 1$, which is odd."
+      }
+    },
+    "hard-proof-02": {
+      "cheap": {
+        "pass": true,
+        "in": 22,
+        "out": 384,
+        "truncated": false,
+        "answer": "# Proof: Sum of First n Odd Numbers Equals n²\n\n## Statement\nThe sum of the first n odd numbers equals n².\n\n$$1 + 3 + 5 + \\cdots + (2n-1) = n^2$$\n\n## Proof by Induction\n\n**Base Case (n = 1):**\n- The first odd number is 1\n- Sum = 1 = 1² ✓\n\n**Inductive Step:**\nAssume the formula holds for n = k:\n$$1 + 3 + 5 + \\cdots + (2k-1) = k^2$$\n\nWe must show it holds for n = k + 1:\n$$1 + 3 + 5 + \\cdots + (2k-1) + (2(k+1)-1) = (k+1)^2$$\n\nStarting with the left side:\n$$k^2 + (2k + 2 - 1)$$\n$$= k^2 + 2k + 1$$\n$$= (k+1)^2$$ ✓\n\nBy mathematical induction, the formula holds for all positive integers n.\n\n## Alternative Proof (Geometric)\n\nImagine building squares with dots:\n- 1st square: 1 dot\n- 2nd square: add 3 dots (forming an L-shape) → 4 dots total = 2²\n- 3rd square: add 5 dots (forming an L-shape) → 9 dots total = 3²\n\nEach new layer adds an L-shaped border containing an odd number of dots, building successive perfect squares."
+      },
+      "strong": {
+        "pass": true,
+        "in": 27,
+        "out": 853,
+        "truncated": false,
+        "answer": "# Theorem\n\nThe sum of the first $n$ odd numbers equals $n^2$. That is:\n$$1 + 3 + 5 + \\cdots + (2n-1) = n^2$$\n\n## Proof by Mathematical Induction\n\n**Setup.** The $k$-th odd number is $2k-1$ (since $2(1)-1 = 1$, $2(2)-1 = 3$, etc.). So we want to prove:\n$$\\sum_{k=1}^{n} (2k-1) = n^2 \\quad \\text{for all } n \\geq 1.$$\n\n**Base Case ($n = 1$).**\n\nThe sum of the first odd number is just $1$, and:\n$$2(1) - 1 = 1 = 1^2.$$\nSo the statement holds for $n = 1$. ✓\n\n**Inductive Step.**\n\nAssume the statement holds for some integer $n = m \\geq 1$; that is, assume:\n$$1 + 3 + 5 + \\cdots + (2m-1) = m^2. \\tag{inductive hypothesis}$$\n\nWe must show the statement holds for $n = m+1$, i.e.:\n$$1 + 3 + 5 + \\cdots + (2m-1) + (2(m+1)-1) = (m+1)^2.$$\n\nStarting from the left-hand side and using the inductive hypothesis:\n$$\\underbrace{1 + 3 + \\cdots + (2m-1)}_{= \\, m^2} + \\big(2(m+1)-1\\big)$$\n\n$$= m^2 + (2m + 2 - 1)$$\n\n$$= m^2 + 2m + 1$$\n\n$$= (m+1)^2.$$\n\nThis is exactly the statement for $n = m+1$. ✓\n\n**Conclusion.**\n\nBy the principle of mathematical induction, the statement holds for all integers $n \\geq 1$:\n$$1 + 3 + 5 + \\cdots + (2n-1) = n^2. \\qquad \\blacksquare$$\n\n---\n\n## Alternative: Direct Proof\n\nWe can also prove this directly. The sum of the first $n$ odd numbers is:\n$$S = \\sum_{k=1}^{n}(2k-1) = 2\\sum_{k=1}^{n} k - \\sum_{k=1}^{n} 1.$$\n\nUsing the known formula $\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$:\n$$S = 2 \\cdot \\frac{n(n+1)}{2} - n = n(n+1) - n = n^2 + n - n = n^2. \\qquad \\blacksquare$$"
+      }
+    },
+    "hard-proof-03": {
+      "cheap": {
+        "pass": true,
+        "in": 18,
+        "out": 393,
+        "truncated": false,
+        "answer": "# Proof that There Are Infinitely Many Primes\n\nI'll present **Euclid's classic proof** by contradiction.\n\n## Proof\n\n**Assume** there are only finitely many prime numbers. Let's call them:\n$$p_1, p_2, p_3, \\ldots, p_n$$\n\nNow consider the number:\n$$N = p_1 \\cdot p_2 \\cdot p_3 \\cdots p_n + 1$$\n\nThis is the product of all primes plus 1.\n\n**Key observation:** When we divide $N$ by any prime $p_i$ in our list, we get:\n$$N = p_1 \\cdot p_2 \\cdots p_n + 1 \\equiv 1 \\pmod{p_i}$$\n\nSo $N$ leaves a remainder of 1 when divided by each $p_i$. This means **no prime in our list divides $N$**.\n\n**Now we have two cases:**\n\n1. **$N$ is prime** → Then $N$ is a prime not in our list, contradicting our assumption that we listed all primes.\n\n2. **$N$ is composite** → Then $N$ must have a prime divisor $q$. But $q$ cannot be any of $p_1, \\ldots, p_n$ (since none of them divide $N$). So $q$ is a prime not in our list, again contradicting our assumption.\n\n**Conclusion:** Either way, we've found a prime not in our finite list. This contradicts our assumption that all primes were listed.\n\nTherefore, **there must be infinitely many primes**. ∎"
+      },
+      "strong": {
+        "pass": true,
+        "in": 23,
+        "out": 764,
+        "truncated": false,
+        "answer": "# Theorem: There are infinitely many prime numbers.\n\n## Proof (by Euclid, via contradiction)\n\n**Setup.** Recall that a prime number is an integer greater than 1 whose only positive divisors are 1 and itself. We first note a key fact.\n\n**Lemma.** Every integer $n > 1$ has at least one prime divisor.\n\n*Proof of Lemma.* Let $n > 1$. Consider the set of divisors of $n$ that are greater than 1. This set is nonempty (since $n$ itself is in it) and consists of positive integers, so by the **well-ordering principle** it has a least element, call it $p$. \n\nWe claim $p$ is prime. Suppose not; then $p$ has a divisor $d$ with $1 < d < p$. But since $d \\mid p$ and $p \\mid n$, we have $d \\mid n$, so $d$ is a divisor of $n$ greater than 1 and smaller than $p$. This contradicts the minimality of $p$. Hence $p$ is prime, and $p \\mid n$. $\\blacksquare$\n\n**Main argument.** Suppose, for contradiction, that there are only finitely many primes. List them all:\n$$\np_1, p_2, \\ldots, p_n.\n$$\n\nConsider the number\n$$\nN = p_1 p_2 \\cdots p_n + 1.\n$$\n\nSince $N > 1$ (it is at least $2 + 1 = 3$), the Lemma guarantees that $N$ has some prime divisor $p$. Because our list contains *all* primes, $p$ must equal $p_k$ for some $k \\in \\{1, \\ldots, n\\}$.\n\nNow $p_k$ divides the product $p_1 p_2 \\cdots p_n$, since $p_k$ is one of its factors. We also have $p_k = p \\mid N$. Therefore $p_k$ divides the difference:\n$$\nN - p_1 p_2 \\cdots p_n = 1.\n$$\n\nBut $p_k \\mid 1$ forces $p_k \\le 1$, which contradicts the fact that $p_k$ is prime (and hence $p_k \\ge 2$).\n\n**Conclusion.** The assumption that there are finitely many primes leads to a contradiction. Therefore, there are infinitely many prime numbers. $\\blacksquare$"
+      }
+    },
+    "hard-short-01": {
+      "cheap": {
+        "pass": true,
+        "in": 32,
+        "out": 239,
+        "truncated": false,
+        "answer": "# Counting the Digit 7 from 1 to 1000\n\nI need to count how many times 7 appears in each digit position: units, tens, and hundreds.\n\n## Units Place (ones)\nThe digit 7 appears in: 7, 17, 27, 37, ..., 987, 997\n\nThis is every 10 numbers, so: **100 times**\n\n## Tens Place\nThe digit 7 appears in: 70-79, 170-179, 270-279, ..., 970-979\n\nThat's 10 numbers for each century (0-99, 100-199, ..., 900-999), and there are 10 centuries: **100 times**\n\n## Hundreds Place\nThe digit 7 appears in: 700-799\n\nThat's **100 times**\n\n## Total\n100 + 100 + 100 = **300**\n\nThe digit 7 appears **300 times** when writing all integers from 1 to 1000."
+      },
+      "strong": {
+        "pass": true,
+        "in": 34,
+        "out": 427,
+        "truncated": false,
+        "answer": "# Counting the Digit 7 from 1 to 1000\n\n## Setting Up the Problem\n\nI'll count how many times the digit 7 appears across all integers from 1 to 1000. Since 1000 contains no 7s, I can count from 1 to 999, treating each number as a 3-digit number with leading zeros (000 to 999).\n\n## Counting by Position\n\nUsing the range 000 to 999, there are 1000 numbers, each with 3 digit positions. I'll count how many times 7 appears in each position.\n\n**Units position:** For each block of 10 consecutive numbers, the digit 7 appears exactly once in the units place (e.g., 7, 17, 27...). \n- There are 1000 ÷ 10 = 100 such occurrences.\n\n**Tens position:** For each block of 100 numbers, the digit 7 appears 10 times in the tens place (e.g., 70-79, 170-179...).\n- There are 1000 ÷ 100 = 10 blocks × 10 = 100 occurrences.\n\n**Hundreds position:** The digit 7 appears 100 times (700-799).\n- That's 100 occurrences.\n\n## Total\n\n$$100 + 100 + 100 = 300$$\n\n## Answer\n\nThe digit 7 appears **300 times** when writing every integer from 1 to 1000."
+      }
+    },
+    "hard-short-02": {
+      "cheap": {
+        "pass": true,
+        "in": 34,
+        "out": 410,
+        "truncated": false,
+        "answer": "I need to find the number of positive divisors of $2^{10} \\cdot 3^5 \\cdot 5^2$ that are perfect squares.\n\n**Understanding divisors of the given number**\n\nAny divisor of $2^{10} \\cdot 3^5 \\cdot 5^2$ has the form $2^a \\cdot 3^b \\cdot 5^c$ where:\n- $0 \\le a \\le 10$\n- $0 \\le b \\le 5$\n- $0 \\le c \\le 2$\n\n**Condition for a perfect square**\n\nA number is a perfect square if and only if all exponents in its prime factorization are even.\n\nSo I need $2^a \\cdot 3^b \\cdot 5^c$ to be a perfect square, which means:\n- $a$ must be even\n- $b$ must be even\n- $c$ must be even\n\n**Counting valid exponents**\n\nFor $a$ (where $0 \\le a \\le 10$):\n- Even values: $0, 2, 4, 6, 8, 10$\n- Count: **6 choices**\n\nFor $b$ (where $0 \\le b \\le 5$):\n- Even values: $0, 2, 4$\n- Count: **3 choices**\n\nFor $c$ (where $0 \\le c \\le 2$):\n- Even values: $0, 2$\n- Count: **2 choices**\n\n**Total count**\n\nThe total number of perfect square divisors is:\n$$6 \\times 3 \\times 2 = 36$$\n\nThe answer is **36**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 38,
+        "out": 275,
+        "truncated": false,
+        "answer": "I need to count divisors of 2^10 · 3^5 · 5^2 that are perfect squares.\n\n## Setting Up\n\nA divisor has the form 2^a · 3^b · 5^c where:\n- 0 ≤ a ≤ 10\n- 0 ≤ b ≤ 5\n- 0 ≤ c ≤ 2\n\nFor the divisor to be a perfect square, each exponent must be **even**.\n\n## Counting Even Exponents\n\n**For a (0 to 10):** even values are 0, 2, 4, 6, 8, 10 → **6 choices**\n\n**For b (0 to 5):** even values are 0, 2, 4 → **3 choices**\n\n**For c (0 to 2):** even values are 0, 2 → **2 choices**\n\n## Total\n\n$$6 × 3 × 2 = \\boxed{36}$$"
+      }
+    },
+    "hard-short-03": {
+      "cheap": {
+        "pass": true,
+        "in": 35,
+        "out": 634,
+        "truncated": false,
+        "answer": "I need to find the number of ways to tile a 2×10 board with 1×2 dominoes.\n\nLet me denote by $a_n$ the number of ways to tile a 2×n board with 1×2 dominoes.\n\n**Setting up a recurrence relation:**\n\nConsider how we can fill the leftmost column of a 2×n board:\n\n**Case 1:** Place a vertical domino (1×2 standing up) in the leftmost column.\n- This covers both cells in the first column\n- We're left with a 2×(n-1) board to tile\n- This gives $a_{n-1}$ ways\n\n**Case 2:** Place two horizontal dominoes (2×1 lying down) in the leftmost two columns.\n- Each horizontal domino covers one cell in each row, spanning two columns\n- We need two of them to cover both rows\n- This uses up the first two columns\n- We're left with a 2×(n-2) board to tile\n- This gives $a_{n-2}$ ways\n\nTherefore: $$a_n = a_{n-1} + a_{n-2}$$\n\n**Base cases:**\n\n- $a_1$: A 2×1 board can only be tiled one way (with one vertical domino)\n  - So $a_1 = 1$\n\n- $a_2$: A 2×2 board can be tiled with:\n  - Two vertical dominoes, or\n  - Two horizontal dominoes\n  - So $a_2 = 2$\n\n**Computing the sequence:**\n\n- $a_1 = 1$\n- $a_2 = 2$\n- $a_3 = a_2 + a_1 = 2 + 1 = 3$\n- $a_4 = a_3 + a_2 = 3 + 2 = 5$\n- $a_5 = a_4 + a_3 = 5 + 3 = 8$\n- $a_6 = a_5 + a_4 = 8 + 5 = 13$\n- $a_7 = a_6 + a_5 = 13 + 8 = 21$\n- $a_8 = a_7 + a_6 = 21 + 13 = 34$\n- $a_9 = a_8 + a_7 = 34 + 21 = 55$\n- $a_{10} = a_9 + a_8 = 55 + 34 = 89$\n\nThe answer is **89**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 38,
+        "out": 495,
+        "truncated": false,
+        "answer": "I need to count the number of ways to tile a 2×10 board with 1×2 dominoes.\n\n## Setting Up the Recurrence\n\nLet me define $f(n)$ as the number of ways to tile a 2×n board.\n\n**Finding the recurrence:** Consider the leftmost column of a 2×n board.\n\n**Case 1:** Place a vertical domino in the first column. This covers the entire first column, leaving a 2×(n-1) board. This gives $f(n-1)$ ways.\n\n**Case 2:** Place a horizontal domino in the top of the first column. Then I must place another horizontal domino in the bottom of the first column (to fill the gap). This covers the first two columns, leaving a 2×(n-2) board. This gives $f(n-2)$ ways.\n\nSo the recurrence is:\n$$f(n) = f(n-1) + f(n-2)$$\n\n## Base Cases\n\n- $f(1) = 1$ (one vertical domino)\n- $f(2) = 2$ (two vertical, or two horizontal)\n\n## Computing Values\n\nThis is the Fibonacci sequence:\n\n$$f(1) = 1$$\n$$f(2) = 2$$\n$$f(3) = 3$$\n$$f(4) = 5$$\n$$f(5) = 8$$\n$$f(6) = 13$$\n$$f(7) = 21$$\n$$f(8) = 34$$\n$$f(9) = 55$$\n$$f(10) = 89$$\n\n## Answer\n\n$$\\boxed{89}$$"
+      }
+    },
+    "hard-short-04": {
+      "cheap": {
+        "pass": true,
+        "in": 20,
+        "out": 402,
+        "truncated": false,
+        "answer": "I need to find the last two digits of 7^2026, which means I need to find 7^2026 (mod 100).\n\nI'll use Euler's theorem. First, I need φ(100).\n\n100 = 4 × 25 = 2² × 5²\n\nφ(100) = φ(2²) × φ(5²) = 2(2-1) × 5(5-1) = 2 × 20 = 40\n\nSince gcd(7, 100) = 1, Euler's theorem tells us:\n7^40 ≡ 1 (mod 100)\n\nNow I need to find 2026 (mod 40):\n2026 = 50 × 40 + 26\n\nTherefore:\n7^2026 ≡ 7^26 (mod 100)\n\nNow I'll calculate 7^26 (mod 100) by repeated squaring:\n- 7¹ ≡ 7 (mod 100)\n- 7² ≡ 49 (mod 100)\n- 7⁴ ≡ 49² = 2401 ≡ 1 (mod 100)\n\nGreat! So 7⁴ ≡ 1 (mod 100).\n\nNow: 26 = 6 × 4 + 2\n\nTherefore:\n7^26 = (7⁴)⁶ × 7² ≡ 1⁶ × 49 ≡ 49 (mod 100)\n\nThe last two digits of 7^2026 are **49**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 20,
+        "out": 262,
+        "truncated": false,
+        "answer": "I need to find the last two digits of 7^2026, which means computing 7^2026 mod 100.\n\n## Finding the Pattern\n\nLet me compute powers of 7 mod 100:\n\n- 7^1 = 07\n- 7^2 = 49\n- 7^3 = 343 → 43\n- 7^4 = 7·43 = 301 → 01\n\nThe pattern repeats every **4** powers (since 7^4 ≡ 1 mod 100).\n\n## Applying the Cycle\n\nI need 2026 mod 4:\n\n$$2026 = 4 \\times 506 + 2$$\n\nSo 2026 ≡ 2 (mod 4).\n\nThis means 7^2026 ≡ 7^2 ≡ **49** (mod 100).\n\n## Answer\n\nThe last two digits of 7^2026 are **49**."
+      }
+    },
+    "hard-short-05": {
+      "cheap": {
+        "pass": true,
+        "in": 38,
+        "out": 196,
+        "truncated": false,
+        "answer": "I need to find the 10th twin-prime pair, where twin primes are pairs of primes that differ by 2.\n\nLet me list the twin-prime pairs in order:\n\n1. (3, 5)\n2. (5, 7)\n3. (11, 13)\n4. (17, 19)\n5. (29, 31)\n6. (41, 43)\n7. (59, 61)\n8. (71, 73)\n9. (101, 103)\n10. (107, 109)\n\nLet me verify the 10th pair:\n- 107 is prime ✓\n- 109 is prime ✓\n- 109 - 107 = 2 ✓\n\nThe smaller prime of the 10th twin-prime pair is **107**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 47,
+        "out": 166,
+        "truncated": false,
+        "answer": "I need to find the twin-prime pairs in order.\n\nTwin primes are pairs of primes that differ by 2.\n\nLet me list them:\n\n1. (3, 5)\n2. (5, 7)\n3. (11, 13)\n4. (17, 19)\n5. (29, 31)\n6. (41, 43)\n7. (59, 61)\n8. (71, 73)\n9. (101, 103)\n10. (107, 109)\n\nThe 10th twin-prime pair is (107, 109).\n\nThe smaller prime is **107**."
+      }
+    },
+    "hard-nohint-01": {
+      "cheap": {
+        "pass": true,
+        "in": 32,
+        "out": 269,
+        "truncated": false,
+        "answer": "I need to find the angle between the hour and minute hands at 3:40.\n\n**Position of the minute hand:**\n- The minute hand moves 360° in 60 minutes\n- At 40 minutes: 40 × (360°/60) = 40 × 6° = 240°\n- This is measured from 12 o'clock\n\n**Position of the hour hand:**\n- The hour hand moves 360° in 12 hours (720 minutes)\n- At 3:40, the hour hand is past the 3\n- At exactly 3:00, the hour hand would be at: 3 × (360°/12) = 3 × 30° = 90°\n- In the additional 40 minutes, it moves: 40 × (360°/720) = 40 × 0.5° = 20°\n- Total position: 90° + 20° = 110°\n\n**Angle between the hands:**\n- Difference: |240° - 110°| = 130°\n\n**Smaller angle:**\n- Since 130° < 180°, the smaller angle is **130°**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 42,
+        "out": 262,
+        "truncated": false,
+        "answer": "I need to find the angle between the hour and minute hands at 3:40.\n\n## Setting Up the Positions\n\n**Minute hand at 40 minutes:**\n- Each minute = 6° (360° ÷ 60)\n- Position: 40 × 6° = 240°\n\n**Hour hand at 3:40:**\n- At 3:00, the hour hand is at 90° (3 × 30°)\n- It moves 0.5° per minute (30° per hour ÷ 60 minutes)\n- In 40 minutes: 40 × 0.5° = 20°\n- Position: 90° + 20° = 110°\n\n## Calculating the Angle\n\nDifference between hands:\n$$240° - 110° = 130°$$\n\nSince 130° is less than 180°, this is already the smaller angle.\n\n## Answer\n\n**130°**"
+      }
+    },
+    "hard-nohint-02": {
+      "cheap": {
+        "pass": true,
+        "in": 25,
+        "out": 81,
+        "truncated": false,
+        "answer": "To count the letter 'r' in the phrase 'strawberry raspberry', I'll go through each word:\n\n**strawberry**: st-r-awbe-r-ry\n- r appears 3 times\n\n**raspberry**: r-aspbe-r-ry\n- r appears 3 times\n\n**Total: 6 times**"
+      },
+      "strong": {
+        "pass": true,
+        "in": 33,
+        "out": 88,
+        "truncated": false,
+        "answer": "Let me count the \"r\" occurrences in each word:\n\n**strawberry**: st**r**awbe**rr**y = 3 r's\n\n**raspberry**: **r**aspbe**rr**y = 3 r's\n\n**Total: 6** times the letter \"r\" appears."
+      }
+    },
+    "hard-nohint-03": {
+      "cheap": {
+        "pass": true,
+        "in": 30,
+        "out": 174,
+        "truncated": false,
+        "answer": "# Finding the Day 1000 Days from Wednesday\n\nI need to find what day it will be after 1000 days.\n\nSince days of the week repeat every 7 days, I'll divide 1000 by 7:\n\n1000 ÷ 7 = 142 remainder 6\n\nThis means 1000 days = 142 complete weeks + 6 extra days\n\nStarting from Wednesday and counting forward 6 days:\n- Wednesday + 1 day = Thursday\n- Wednesday + 2 days = Friday\n- Wednesday + 3 days = Saturday\n- Wednesday + 4 days = Sunday\n- Wednesday + 5 days = Monday\n- Wednesday + 6 days = **Tuesday**\n\nThe answer is **Tuesday**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 35,
+        "out": 180,
+        "truncated": false,
+        "answer": "To find the day 1000 days from Wednesday, I need to find the remainder when 1000 is divided by 7.\n\n**Calculation:**\n1000 ÷ 7 = 142 remainder 6\n\n(Since 142 × 7 = 994, and 1000 − 994 = 6)\n\n**Counting 6 days forward from Wednesday:**\n- Thursday (1)\n- Friday (2)\n- Saturday (3)\n- Sunday (4)\n- Monday (5)\n- **Tuesday (6)**\n\n**Answer: Tuesday**"
+      }
+    },
+    "hard-nohint-04": {
+      "cheap": {
+        "pass": true,
+        "in": 38,
+        "out": 169,
+        "truncated": false,
+        "answer": "I need to work through the age relationships step by step.\n\nGiven information:\n- Alice is older than Bob\n- Carol is younger than Bob but older than Dan\n- Eve is older than Alice\n\nLet me establish the order:\n\nFrom \"Eve is older than Alice\" and \"Alice is older than Bob\":\nEve > Alice > Bob\n\nFrom \"Carol is younger than Bob but older than Dan\":\nBob > Carol > Dan\n\nNow I need to combine these two chains:\n- Eve > Alice > Bob\n- Bob > Carol > Dan\n\nSo: Eve > Alice > Bob > Carol > Dan\n\nFrom youngest to oldest:\n1. Dan (youngest)\n2. Carol\n3. Bob\n4. Alice\n5. Eve (oldest)\n\nThe second youngest is **Carol**."
+      },
+      "strong": {
+        "pass": true,
+        "in": 55,
+        "out": 257,
+        "truncated": false,
+        "answer": "I need to order all five people from youngest to oldest.\n\n**Given information:**\n- Alice > Bob (Alice older than Bob)\n- Bob > Carol (Carol younger than Bob)\n- Carol > Dan (Carol older than Dan)\n- Eve > Alice (Eve older than Alice)\n\n**Building the chain:**\n\nFrom Eve > Alice > Bob > Carol > Dan\n\nLet me verify each clue:\n- Alice > Bob ✓\n- Bob > Carol > Dan ✓\n- Eve > Alice ✓\n\n**Order from youngest to oldest:**\n1. Dan (youngest)\n2. **Carol** (second youngest)\n3. Bob\n4. Alice\n5. Eve (oldest)\n\n**The second youngest is Carol.**"
+      }
+    },
+    "hard-nohint-05": {
+      "cheap": {
+        "pass": false,
+        "in": 40,
+        "out": 1167,
+        "truncated": false,
+        "answer": "I need to find all positive integers n < 100 where n² + n + 41 is composite.\n\nLet me denote f(n) = n² + n + 41.\n\nFirst, I'll look for patterns. Notice that:\nf(n) = n² + n + 41 = n(n+1) + 41\n\nLet me check if there are values where this factors nicely.\n\n**Looking for factorizations:**\n\nIf n² + n + 41 = (n + a)(n + b) for some integers a, b, then:\n- n² + n + 41 = n² + (a+b)n + ab\n- So a + b = 1 and ab = 41\n\nSince 41 is prime, the only factorizations are:\n- a = 41, b = -40 (or vice versa)\n\nThis gives: n² + n + 41 = (n + 41)(n - 40)\n\nLet me verify: (n + 41)(n - 40) = n² - 40n + 41n - 1640 = n² + n - 1640 ✗\n\nThat doesn't work. Let me try a different approach.\n\n**Testing values systematically:**\n\nFor f(n) to be composite, I need n² + n + 41 to have a factor.\n\nLet me check when n² + n + 41 ≡ 0 (mod p) for small primes p.\n\n**For p = 41:**\nn² + n + 41 ≡ 0 (mod 41)\nn² + n ≡ 0 (mod 41)\nn(n + 1) ≡ 0 (mod 41)\n\nSo n ≡ 0 or n ≡ -1 ≡ 40 (mod 41)\n\nThis means:\n- n = 41: f(41) = 41² + 41 + 41 = 41(41 + 1 + 1) = 41 × 43 ✓ (composite)\n- n = 40: f(40) = 40² + 40 + 41 = 1600 + 40 + 41 = 1681 = 41² ✓ (composite)\n- n = 82: f(82) = 82² + 82 + 41 = 6724 + 82 + 41 = 6847 = 41 × 167 ✓ (composite)\n- n = 81: f(81) = 81² + 81 + 41 = 6561 + 81 + 41 = 6683 = 41 × 163 ✓ (composite)\n\n**For other small primes, let me check if there are solutions below 100:**\n\nFor p = 2: n² + n + 41 ≡ 0 (mod 2)\nn² + n ≡ 1 (mod 2), which is impossible since n(n+1) is always even.\n\nFor p = 3: n² + n + 41 ≡ 0 (mod 3)\nn² + n + 2 ≡ 0 (mod 3)\nTesting: n ≡ 0: 0 + 0 + 2 ≡ 2; n ≡ 1: 1 + 1 + 2 ≡ 1; n ≡ 2: 4 + 2 + 2 ≡ 2 (mod 3)\nNo solutions.\n\nFor p = 5: n² + n + 41 ≡ 0 (mod 5)\nn² + n + 1 ≡ 0 (mod 5)\nTesting: n ≡ 0,1,2,3,4: gives 1, 3, 1, 3, 1 (mod 5)\nNo solutions.\n\nFor p = 7: n² + n + 41 ≡ 0 (mod 7)\nn² + n + 6 ≡ 0 (mod 7)\nTesting all residues: no solutions.\n\nIt appears the only composite values for n < 100 come from the factor 41.\n\n**Summary of composite cases:**\n- n = 40: f(40) = 1681 = 41²\n- n = 41: f(41) = 1763 = 41 × 43\n- n = 81: f(81) = 6683 = 41 × 163\n- n = 82: f(82) = 6847 = 41 × 167\n\nThe sum is: 40 + 41 + 81 + 82 = **244**"
+      },
+      "strong": {
+        "pass": false,
+        "in": 44,
+        "out": 1584,
+        "truncated": false,
+        "answer": "I need to find positive integers n < 100 where n² + n + 41 is NOT prime.\n\n## Setting Up\n\nThe polynomial n² + n + 41 (Euler's famous prime-generating polynomial) is prime for n = 0 to 39. Let me find when it fails for n from 1 to 99.\n\n## Known Failures\n\n**n = 40:** 40² + 40 + 41 = 1600 + 40 + 41 = 1681 = 41². Not prime.\n\n**n = 41:** 41² + 41 + 41 = 41(41+1+1) = 41 × 43 = 1763. Not prime.\n\nGenerally, n² + n + 41 fails to be prime when 41 divides it, or when other factors appear.\n\n## Finding Multiples of 41\n\nn² + n + 41 ≡ 0 (mod 41) means n² + n ≡ 0 (mod 41), so n(n+1) ≡ 0 (mod 41).\nThis happens when n ≡ 0 or n ≡ 40 (mod 41).\n\nFor n < 100: n = 40, 41, 81, 82. Let me verify these are composite (they are, divisible by 41 and >41).\n\n## Checking Other Composite Values\n\nI need to check all n from 40 to 99 for non-primality (not just multiples of 41). Let me compute n² + n + 41 and test primality.\n\nLet me check systematically. Values of f(n) = n²+n+41:\n\n- n=40: 1681 = 41² ✓ composite\n- n=41: 1763 = 41·43 ✓ composite\n- n=44: 1981 = 7·283 ✓ composite\n- n=49: 2491 = 47·53 ✓ composite\n- n=50: 2591 = 2591... 2591/7=370.1, /11=235.5, /13=199.3, /17=152.4, /19=136.4, /23=112.7, /29=89.3, /31=83.6, /37=70, 37·70=2590 no, /41=63.2, /43=60.3, /47=55.1, prime\n- n=51: 2693 — check: /7,11,13,17,19,23,29,31,37,41,43,47; 2693/47=57.3, prime\n- n=40,41 done. Let me be thorough with a factoring approach.\n\nLet me just test each from 40-99 for small factors:\n- n=44: 1981=7·283 composite\n- n=49: 2491=47·53 composite\n- n=50: 2591 prime\n- n=53: 2863 = 7·409 composite\n- n=54: 2971 prime? /13=228.5,/7=424.4,/11,/17,/19,/23,/29,/31,/37,/41,/43,/47,/53 — prime\n- n=55: 3121 prime\n- n=56: 3233 = 53·61 composite\n- n=58: 3463 prime\n- n=65: 4331 = 61·71 composite\n- n=76: 5893 = 71·83 composite\n- n=81: 6683 = 41·163 composite\n- n=82: 6847 = 41·167 composite\n- n=84: 7121 = 7·1017.3... 7·1017=7119 no; 7121=7121, /11=647.4,/13,/17,/19,/23,/29,/31,/37,/41,/43,/47,/53,/59,/61,/67,/71=100.3,/73,/79,/83 — 7121=7·1017? no. prime\n- n=87: 7637 = 7·1091 composite\n- n=92: 8557 = 43·199 composite\n- n=96: 9353 = 47·199 composite\n- n=99: 9941 prime?\n\nLet me compile confirmed composites: **40, 41, 44, 49, 53, 56, 65, 76, 81, 82, 87, 92, 96**\n\nChecking a few more gaps: n=45:2111 prime, n=46:2203 prime, n=47:2297 prime, n=48:2393 prime, n=52:2777 prime, n=57:3347 prime, n=59:3581=3581 (/7,11,13,17,19,23,29,31,37,41,43,47,53,59) prime, n=60:3701 prime, n=70:4951 prime, n=77:6007 prime, n=84:7121 prime, n=90:8231=8231/8231 prime, n=95:9065=5·1813 composite!\n\n**n=95:** 9025+95+41=9161. Let me recompute: 95²=9025, +95+41=9161. 9161/7=1308.7,/11,/13,/17,/19,/23,/29,/31,/37,/41,/43,/47,/53,/59,/61,/67,/71,/73,/79,/83,/89,/9161 prime.\n\n## Sum\n\nAdding: 40+41+44+49+53+56+65+76+81+82+87+92+96 = **862**\n\n**The sum is 862.**"
+      }
+    }
+  }
+}

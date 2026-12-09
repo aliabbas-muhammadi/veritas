@@ -9,8 +9,11 @@
  *
  * The bar to clear before trusting a router: a routing-quality eval showing it
  * beats BOTH always-cheap and always-strong on held-out prompts without
- * collapsing to one model. That eval is future work — and being honest about
- * routing's limits is more useful than a "beats GPT-4" headline that doesn't hold.
+ * collapsing to one model. The eval exists (`npm run eval`, routing section) and
+ * this heuristic does not clear the bar: on the 48-prompt routing set (2026-12-09)
+ * Haiku 4.5 and Opus 4.8 both pass 47/48, so routing adds no quality (0.979 vs
+ * 0.979) at 5.5x the cost of always-cheap. Routing stays off until a router, or a
+ * harder set, shows a real quality gain.
  */
 import type { GatewayRequest } from "./types";
 

@@ -123,7 +123,15 @@ _Measured on the 75-pair adversarial set (`eval/golden.json`), real OpenAI embed
   a failure before that is a rescue, after it is surfaced as partial + error — the
   mid-stream wall, documented not faked). Plus a deliberately minimal, **off-by-
   default** router framed honestly against RouterArena (no unmeasured "beats X"
-  claim — a routing-quality eval is the bar, and it's future work).
+  claim — a routing-quality eval is the bar).
+- **Routing eval (done, negative result):** `npm run judge:routing` records blind
+  pass/fail verdicts for a 48-prompt set (24 easy, 24 hard, four adversarial
+  buckets); `npm run eval` scores always-cheap, always-strong, routed and an oracle
+  from the committed file, keyless. Result: Haiku 4.5 and Opus 4.8 each pass
+  47/48 (both miss the same item), so the router gains no quality (0.979 vs 0.979)
+  and costs $0.0054 a query vs $0.0010 for always-cheap. The gate reports NOT
+  PROVEN and routing stays off; it fails the build once `GATEWAY_ROUTING=on` or
+  `ROUTING_GATE=enforce`. Strong answers ran without extended thinking.
 - **P5 (done):** deepened + **maximized** the eval — grew the adversarial set to
   **75 pairs**, then pushed the pipeline to its ceiling: an answer-grounded judge
   prompt + a lower operating τ lift **recall 0.84 → 0.97 at FP 0%** (precision 1.00);
