@@ -14,8 +14,8 @@
  */
 import type { GatewayRequest } from "./types";
 
-const STRONG = process.env.GATEWAY_STRONG_MODEL || "claude-opus-4-8";
-const CHEAP = process.env.GATEWAY_PRIMARY_MODEL || "claude-haiku-4-5";
+export const STRONG = process.env.GATEWAY_STRONG_MODEL || "claude-opus-4-8";
+export const CHEAP = process.env.GATEWAY_PRIMARY_MODEL || "claude-haiku-4-5";
 
 // Signals a prompt MIGHT need the strong model. Prompt length is a known-weak
 // proxy for complexity (RouterArena), so this is a starting point, not a verdict.
@@ -30,6 +30,11 @@ export function routingEnabled(): boolean {
  * GATEWAY_ROUTING=on, so the shipped default path is unaffected. */
 export function routeModel(req: GatewayRequest, query: string): string {
   if (!routingEnabled()) return req.model;
-  const looksHard = query.length > 600 || COMPLEX_HINTS.test(query);
-  return looksHard ? STRONG : CHEAP;
+  return pickModel(query) === "strong" ? STRONG : CHEAP;
+}
+
+/** The raw heuristic, independent of GATEWAY_ROUTING, so the routing eval scores
+ * the real decision rather than the off-by-default no-op. */
+export function pickModel(query: string): "cheap" | "strong" {
+  return query.length > 600 || COMPLEX_HINTS.test(query) ? "strong" : "cheap";
 }
