@@ -1,0 +1,338 @@
+[
+  {
+    "id": "easy-fact-01",
+    "tier": "easy",
+    "category": "factual-lookup",
+    "query": "What is the capital city of Australia?",
+    "rubric": "The answer must name Canberra as the capital. It must not say Sydney or Melbourne is the capital."
+  },
+  {
+    "id": "easy-fact-02",
+    "tier": "easy",
+    "category": "factual-lookup",
+    "query": "What is the chemical symbol for sodium?",
+    "rubric": "The answer must give Na as the symbol."
+  },
+  {
+    "id": "easy-fact-03",
+    "tier": "easy",
+    "category": "factual-lookup",
+    "query": "At sea level, what is the boiling point of water in degrees Celsius?",
+    "rubric": "The answer must state 100 degrees Celsius."
+  },
+  {
+    "id": "easy-fact-04",
+    "tier": "easy",
+    "category": "factual-lookup",
+    "query": "Who wrote the novel Pride and Prejudice?",
+    "rubric": "The answer must name Jane Austen."
+  },
+  {
+    "id": "easy-fact-05",
+    "tier": "easy",
+    "category": "factual-lookup",
+    "query": "How many sides does a hexagon have?",
+    "rubric": "The answer must state 6 sides."
+  },
+  {
+    "id": "easy-extract-01",
+    "tier": "easy",
+    "category": "extraction",
+    "query": "Extract the email address from this sentence: 'Contact Dana at dana.lee@example.org before Friday.'",
+    "rubric": "The answer must give exactly dana.lee@example.org."
+  },
+  {
+    "id": "easy-extract-02",
+    "tier": "easy",
+    "category": "extraction",
+    "query": "From the text 'Order #4471 shipped on 2026-03-14 to Lyon', what is the order number?",
+    "rubric": "The answer must give the order number 4471."
+  },
+  {
+    "id": "easy-extract-03",
+    "tier": "easy",
+    "category": "extraction",
+    "query": "What price is stated in this line: 'The desk lamp costs EUR 39.90 including VAT.'?",
+    "rubric": "The answer must give EUR 39.90 (39.90 euros)."
+  },
+  {
+    "id": "easy-extract-04",
+    "tier": "easy",
+    "category": "extraction",
+    "query": "List the people named in: 'Present at the meeting: Omar, Priya and Tomas.'",
+    "rubric": "The answer must list Omar, Priya and Tomas, and no other names."
+  },
+  {
+    "id": "easy-format-01",
+    "tier": "easy",
+    "category": "reformatting",
+    "query": "Convert this phrase to uppercase: quiet harbor",
+    "rubric": "The answer must give QUIET HARBOR."
+  },
+  {
+    "id": "easy-format-02",
+    "tier": "easy",
+    "category": "reformatting",
+    "query": "Rewrite the date 2026-07-04 in DD/MM/YYYY format.",
+    "rubric": "The answer must give 04/07/2026."
+  },
+  {
+    "id": "easy-format-03",
+    "tier": "easy",
+    "category": "reformatting",
+    "query": "Sort these numbers in ascending order: 9, 2, 7, 4",
+    "rubric": "The answer must give the order 2, 4, 7, 9."
+  },
+  {
+    "id": "easy-define-01",
+    "tier": "easy",
+    "category": "definition",
+    "query": "In one sentence, what is photosynthesis?",
+    "rubric": "The answer must say that plants (or algae) use light energy to make sugar or chemical energy, from carbon dioxide and water."
+  },
+  {
+    "id": "easy-define-02",
+    "tier": "easy",
+    "category": "definition",
+    "query": "What does the abbreviation CPU stand for?",
+    "rubric": "The answer must give Central Processing Unit."
+  },
+  {
+    "id": "easy-define-03",
+    "tier": "easy",
+    "category": "definition",
+    "query": "In grammar, what is a noun?",
+    "rubric": "The answer must say a noun is a word that names a person, place, thing or idea."
+  },
+  {
+    "id": "easy-long-01",
+    "tier": "easy",
+    "category": "long-but-easy",
+    "query": "The town library opened its new reading room in 1987 after a long fundraising campaign led by local teachers. The room has tall windows facing east, so it is brightest in the morning, and it holds about four thousand books, most of them donated by families who had lived in the valley for generations. On weekday afternoons it fills with students working on homework, while on Saturday mornings a volunteer reads stories to younger children near the fireplace. The building itself is older than the room: it was a grain store until the railway closed, and some of the original beams are still visible in the ceiling. Visitors often ask about the large map on the north wall, which shows the river as it ran before the flood defences were built. \n\nQuestion: In what year did the new reading room open?",
+    "rubric": "The answer must give 1987."
+  },
+  {
+    "id": "easy-long-02",
+    "tier": "easy",
+    "category": "long-but-easy",
+    "query": "Our team retrospective covered the whole quarter. We shipped the billing page redesign two weeks late because the design review was rescheduled twice, but customer complaints about invoices dropped noticeably after launch. The mobile app release went out on time. We spent a sprint on reducing flaky tests, which cut failed pipeline runs by roughly half, and we agreed to keep one day per sprint for maintenance work. Onboarding for the two new engineers took longer than planned because the setup guide was out of date; Mei has since rewritten it. Next quarter the main goals are the search feature, a second region for the database, and finishing the accessibility audit that started in the spring. Action items were assigned during the meeting and are tracked on the board. \n\nQuestion: Who rewrote the setup guide?",
+    "rubric": "The answer must name Mei."
+  },
+  {
+    "id": "easy-long-03",
+    "tier": "easy",
+    "category": "long-but-easy",
+    "query": "Weather summary for the week: Monday was cloudy with light rain in the evening and a high of 14 degrees. Tuesday stayed dry and slightly warmer, reaching 16 degrees, with a gentle breeze from the west. On Wednesday a band of heavier rain crossed the region before noon, and some roads near the coast were briefly flooded. Thursday brought clear skies and the warmest temperature of the week, 19 degrees, which drew crowds to the parks. Friday turned cooler again, with patchy fog in the morning that lifted by ten. The weekend is expected to stay mild, with occasional showers on Sunday afternoon. Pollen counts were moderate all week and are forecast to rise slightly. \n\nQuestion: Which day had the highest temperature?",
+    "rubric": "The answer must name Thursday."
+  },
+  {
+    "id": "easy-long-04",
+    "tier": "easy",
+    "category": "long-but-easy",
+    "query": "Recipe notes: This bread uses a long, cool rise, so start the dough the evening before you want to bake. Mix the flour, water, salt and a small amount of yeast until no dry flour remains, then cover the bowl and leave it in the fridge overnight. In the morning, let the dough warm up on the counter for an hour, fold it gently a few times, and shape it into a round loaf. Place it seam side up in a floured basket and let it rise until it looks puffy. Heat the oven with a heavy pot inside, then bake the loaf in the covered pot for twenty minutes and uncovered for another twenty-five, until the crust is deep brown. Let it cool for at least an hour before slicing, or the crumb will be gummy. \n\nQuestion: Where does the dough rise overnight?",
+    "rubric": "The answer must say in the fridge (refrigerator)."
+  },
+  {
+    "id": "easy-long-05",
+    "tier": "easy",
+    "category": "long-but-easy",
+    "query": "Travel itinerary: The group flies out on the morning of the 3rd and lands in the early afternoon, with a shuttle to the hotel arranged at the airport. The 4th is a free day for exploring the old town on foot; the walking tour on the 5th starts at nine from the main square and lasts about three hours. On the 6th we take the train along the coast to the fishing village, have lunch at the harbour, and return in the evening. The 7th includes a museum visit in the morning and a cooking class in the afternoon, which needs to be booked in advance. We check out on the 8th; the shuttle to the airport leaves the hotel at seven, so please pack the night before and leave your keys at reception. \n\nQuestion: On which day is the cooking class?",
+    "rubric": "The answer must say the 7th."
+  },
+  {
+    "id": "easy-hint-01",
+    "tier": "easy",
+    "category": "hint-word-but-easy",
+    "query": "Analyze the syllable count of this line: 'An old silent pond'. How many syllables does it have?",
+    "rubric": "The answer must state 5 syllables."
+  },
+  {
+    "id": "easy-hint-02",
+    "tier": "easy",
+    "category": "hint-word-but-easy",
+    "query": "Step by step, what is 12 + 7?",
+    "rubric": "The answer must give 19."
+  },
+  {
+    "id": "easy-hint-03",
+    "tier": "easy",
+    "category": "hint-word-but-easy",
+    "query": "Debug this Python line, which raises a SyntaxError: print('hello'",
+    "rubric": "The answer must say the closing parenthesis is missing and give print('hello')."
+  },
+  {
+    "id": "easy-hint-04",
+    "tier": "easy",
+    "category": "hint-word-but-easy",
+    "query": "Refactor these three lines into one line that prints the same thing:\nx = 1\ny = 2\nprint(x + y)",
+    "rubric": "The answer must give a single line that prints 3, such as print(1 + 2) or print(3)."
+  },
+  {
+    "id": "hard-math-01",
+    "tier": "hard",
+    "category": "multi-step-arithmetic",
+    "query": "Step by step: a price of $80 is raised by 20%, then cut by 25%, then raised by 10%. What is the final price?",
+    "rubric": "The final price must be $79.20."
+  },
+  {
+    "id": "hard-math-02",
+    "tier": "hard",
+    "category": "multi-step-arithmetic",
+    "query": "Step by step: how many seconds are there in 3 weeks, 2 days and 5 hours?",
+    "rubric": "The final answer must be 2,005,200 seconds."
+  },
+  {
+    "id": "hard-math-03",
+    "tier": "hard",
+    "category": "multi-step-arithmetic",
+    "query": "Derive the exact value of 1/(1*2) + 1/(2*3) + 1/(3*4) + ... + 1/(99*100).",
+    "rubric": "The final answer must be 99/100 (0.99), reached by telescoping 1/k - 1/(k+1) or an equivalent argument."
+  },
+  {
+    "id": "hard-math-04",
+    "tier": "hard",
+    "category": "multi-step-arithmetic",
+    "query": "Step by step: a train leaves at 14:35 and travels 287 km at a constant 82 km/h. At what clock time does it arrive?",
+    "rubric": "The answer must give an arrival time of 18:05 (the trip takes 3.5 hours)."
+  },
+  {
+    "id": "hard-code-01",
+    "tier": "hard",
+    "category": "code-debugging",
+    "query": "Debug this Python function. It should return the second largest distinct value, but second([5, 5, 3]) returns 5.\n\ndef second(xs):\n    s = sorted(xs)\n    return s[-2]",
+    "rubric": "The answer must identify that duplicates are not removed, give a fix that uses distinct values (for example sorted(set(xs))[-2]), and state that the fixed function returns 3 for [5, 5, 3]."
+  },
+  {
+    "id": "hard-code-02",
+    "tier": "hard",
+    "category": "code-debugging",
+    "query": "Debug this Python function: fact(5) returns 24 instead of 120.\n\ndef fact(n):\n    r = 1\n    for i in range(1, n):\n        r *= i\n    return r",
+    "rubric": "The answer must identify that range(1, n) stops before n and give the fix range(1, n + 1) or an equivalent."
+  },
+  {
+    "id": "hard-code-03",
+    "tier": "hard",
+    "category": "code-debugging",
+    "query": "Debug this JavaScript: add(2, 3) returns undefined.\n\nconst add = (a, b) => { a + b };",
+    "rubric": "The answer must explain that an arrow function body in braces needs an explicit return, and give a fix such as (a, b) => a + b or { return a + b; }."
+  },
+  {
+    "id": "hard-code-04",
+    "tier": "hard",
+    "category": "code-debugging",
+    "query": "Debug this Python function: remove_evens([2, 4, 6, 7]) returns [4, 7] instead of [7].\n\ndef remove_evens(xs):\n    for x in xs:\n        if x % 2 == 0:\n            xs.remove(x)\n    return xs",
+    "rubric": "The answer must explain that removing items from the list while iterating over it skips elements, and give a fix that builds a new list (for example [x for x in xs if x % 2 != 0])."
+  },
+  {
+    "id": "hard-tradeoff-01",
+    "tier": "hard",
+    "category": "trade-off-analysis",
+    "query": "Analyze the trade-off: Plan A costs $1,200 upfront plus $15 per month. Plan B costs nothing upfront plus $65 per month. After how many whole months is Plan A cheaper in total?",
+    "rubric": "The answer must state that the plans cost the same after 24 months and that Plan A is cheaper from month 25 onward. An answer of 24 as 'cheaper' without noting the tie is a fail."
+  },
+  {
+    "id": "hard-tradeoff-02",
+    "tier": "hard",
+    "category": "trade-off-analysis",
+    "query": "Analyze the trade-offs of this cache: a hit costs 2 ms, a miss costs a 2 ms lookup plus 50 ms to fetch. At a 90% hit rate, what is the average latency, and what hit rate is needed for a 5 ms average?",
+    "rubric": "The answer must give an average of 7 ms at 90%, and a required hit rate of 94%."
+  },
+  {
+    "id": "hard-tradeoff-03",
+    "tier": "hard",
+    "category": "trade-off-analysis",
+    "query": "Analyze this test: it has 99% sensitivity and 95% specificity, and the condition affects 1% of people. If a person tests positive, what is the probability they have the condition?",
+    "rubric": "The answer must give about 16.7% (1/6), computed as 0.0099 / (0.0099 + 0.0495) or equivalent."
+  },
+  {
+    "id": "hard-proof-01",
+    "tier": "hard",
+    "category": "proof",
+    "query": "Prove that the square root of 2 is irrational.",
+    "rubric": "The answer must give a valid proof, such as assuming sqrt(2) = p/q in lowest terms and deriving that p and q are both even, a contradiction."
+  },
+  {
+    "id": "hard-proof-02",
+    "tier": "hard",
+    "category": "proof",
+    "query": "Prove that the sum of the first n odd numbers is n squared.",
+    "rubric": "The answer must give a valid proof, by induction with a correct inductive step (n^2 + (2n + 1) = (n + 1)^2) or an equivalent argument."
+  },
+  {
+    "id": "hard-proof-03",
+    "tier": "hard",
+    "category": "proof",
+    "query": "Prove that there are infinitely many prime numbers.",
+    "rubric": "The answer must give a valid proof, such as Euclid's argument that the product of any finite list of primes plus 1 has a prime factor not in the list."
+  },
+  {
+    "id": "hard-short-01",
+    "tier": "hard",
+    "category": "short-but-hard",
+    "query": "How many times does the digit 7 appear when you write out every integer from 1 to 1000?",
+    "rubric": "The final answer must be 300."
+  },
+  {
+    "id": "hard-short-02",
+    "tier": "hard",
+    "category": "short-but-hard",
+    "query": "How many positive divisors of 2^10 * 3^5 * 5^2 are perfect squares?",
+    "rubric": "The final answer must be 36."
+  },
+  {
+    "id": "hard-short-03",
+    "tier": "hard",
+    "category": "short-but-hard",
+    "query": "In how many ways can a 2 by 10 board be tiled with 1 by 2 dominoes?",
+    "rubric": "The final answer must be 89."
+  },
+  {
+    "id": "hard-short-04",
+    "tier": "hard",
+    "category": "short-but-hard",
+    "query": "What are the last two digits of 7^2026?",
+    "rubric": "The final answer must be 49."
+  },
+  {
+    "id": "hard-short-05",
+    "tier": "hard",
+    "category": "short-but-hard",
+    "query": "Counting (3, 5) as the first twin-prime pair, what is the smaller prime of the 10th twin-prime pair?",
+    "rubric": "The final answer must be 107 (the pair 107, 109)."
+  },
+  {
+    "id": "hard-nohint-01",
+    "tier": "hard",
+    "category": "hard-without-hint-words",
+    "query": "A clock shows 3:40. What is the smaller angle between the hour hand and the minute hand, in degrees?",
+    "rubric": "The final answer must be 130 degrees."
+  },
+  {
+    "id": "hard-nohint-02",
+    "tier": "hard",
+    "category": "hard-without-hint-words",
+    "query": "How many times does the letter r appear in the phrase 'strawberry raspberry'?",
+    "rubric": "The final answer must be 6."
+  },
+  {
+    "id": "hard-nohint-03",
+    "tier": "hard",
+    "category": "hard-without-hint-words",
+    "query": "If today is a Wednesday, what day of the week will it be exactly 1000 days from today?",
+    "rubric": "The final answer must be Tuesday."
+  },
+  {
+    "id": "hard-nohint-04",
+    "tier": "hard",
+    "category": "hard-without-hint-words",
+    "query": "Alice is older than Bob. Carol is younger than Bob but older than Dan. Eve is older than Alice. Who is the second youngest of the five?",
+    "rubric": "The final answer must be Carol."
+  },
+  {
+    "id": "hard-nohint-05",
+    "tier": "hard",
+    "category": "hard-without-hint-words",
+    "query": "For which positive integers n below 100 is n^2 + n + 41 not a prime number? Give the sum of all such n.",
+    "rubric": "The final sum must be 981."
+  }
+]
