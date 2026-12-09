@@ -34,6 +34,7 @@ import { canonical } from "@/lib/gateway/scopeKey";
 import { deterministicReject } from "@/lib/gateway/rerank";
 import { looProbs } from "@/lib/gateway/boundary";
 import routingGolden from "./routing-golden.json";
+import routingGoldenV2 from "./routing-golden-v2.json";
 import { CHEAP, STRONG, pickModel, routingEnabled } from "@/lib/gateway/router";
 import { costUsd, priced } from "@/lib/gateway/pricing";
 
@@ -286,7 +287,8 @@ function main() {
   }
   console.log("PASS");
 
-  routingSection();
+  routingSection("v1", routingGolden as RoutingItem[], "routing-verdicts.json");
+  routingSection("v2, harder", routingGoldenV2 as RoutingItem[], "routing-verdicts-v2.json");
 }
 
 // ── Routing quality: does the cascade beat both single-model baselines? ──────
@@ -300,27 +302,27 @@ type RoutingFile = {
 type RoutingItem = { id: string; tier: string; category: string; query: string };
 type ArmRow = { arm: string; quality: number; cost: number; strongShare: number };
 
-function routingSection(): void {
-  const path = join(process.cwd(), "data", "routing-verdicts.json");
-  console.log(`\nRouting eval — router vs always-cheap vs always-strong`);
+function routingSection(set: string, items: RoutingItem[], verdictFile: string): void {
+  const path = join(process.cwd(), "data", verdictFile);
+  const rerun = `${set === "v1" ? "" : "ROUTING_SET=v2 "}npm run judge:routing`;
+  console.log(`\nRouting eval (${set}) — router vs always-cheap vs always-strong`);
   console.log("-".repeat(82));
   if (!existsSync(path)) {
-    console.log("(no committed routing verdicts — run `npm run judge:routing` to record them; routing is not gated.)");
+    console.log("(no committed routing verdicts — run `${rerun}` to record them; routing is not gated.)");
     return;
   }
   const file = JSON.parse(readFileSync(path, "utf8")) as RoutingFile;
   if (file.models.cheap !== CHEAP || file.models.strong !== STRONG) {
     throw new Error(
-      `routing verdicts were recorded for ${file.models.cheap}/${file.models.strong} but the router uses ${CHEAP}/${STRONG}; re-run judge:routing.`,
+      `routing verdicts were recorded for ${file.models.cheap}/${file.models.strong} but the router uses ${CHEAP}/${STRONG}; re-run ${rerun}.`,
     );
   }
   // costUsd() returns 0 for an unknown id, which would make an arm look free and pass the gate.
   for (const model of [CHEAP, STRONG]) if (!priced(model)) throw new Error(`${model} has no price in data/pricing.json`);
 
-  const items = routingGolden as RoutingItem[];
   const verdict = (it: RoutingItem) => {
     const v = file.verdicts[it.id];
-    if (!v) throw new Error(`no routing verdict for "${it.id}" — re-run judge:routing`);
+    if (!v) throw new Error(`no routing verdict for "${it.id}" — re-run ${rerun}`);
     return v;
   };
   const usageCost = (model: string, a: RoutingAnswer) => costUsd(model, { inputTokens: a.in, outputTokens: a.out });

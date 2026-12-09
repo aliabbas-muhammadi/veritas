@@ -1,0 +1,226 @@
+[
+  {
+    "id": "v2-easy-01",
+    "tier": "easy",
+    "category": "factual-lookup",
+    "query": "Which planet is closest to the Sun?",
+    "rubric": "The answer must name Mercury."
+  },
+  {
+    "id": "v2-easy-02",
+    "tier": "easy",
+    "category": "extraction",
+    "query": "What is the postcode in this address: '14 Rue Lafayette, 75009 Paris'?",
+    "rubric": "The answer must give 75009."
+  },
+  {
+    "id": "v2-easy-03",
+    "tier": "easy",
+    "category": "reformatting",
+    "query": "Convert 2.5 hours to minutes.",
+    "rubric": "The answer must give 150 minutes."
+  },
+  {
+    "id": "v2-easy-04",
+    "tier": "easy",
+    "category": "hint-word-but-easy",
+    "query": "Step by step, what is 9 times 6?",
+    "rubric": "The answer must give 54."
+  },
+  {
+    "id": "v2-easy-05",
+    "tier": "easy",
+    "category": "hint-word-but-easy",
+    "query": "Analyze this word and tell me how many letters it has: garden",
+    "rubric": "The answer must give 6."
+  },
+  {
+    "id": "v2-easy-06",
+    "tier": "easy",
+    "category": "hint-word-but-easy",
+    "query": "Debug this: my JSON {\"a\": 1,} fails to parse. Why?",
+    "rubric": "The answer must say the trailing comma is not allowed in JSON and give {\"a\": 1}."
+  },
+  {
+    "id": "v2-easy-07",
+    "tier": "easy",
+    "category": "definition",
+    "query": "What is the opposite of the word 'ancient'?",
+    "rubric": "The answer must give modern (or new, or recent)."
+  },
+  {
+    "id": "v2-easy-08",
+    "tier": "easy",
+    "category": "factual-lookup",
+    "query": "How many minutes are in one hour?",
+    "rubric": "The answer must give 60."
+  },
+  {
+    "id": "v2-hint-01",
+    "tier": "hard",
+    "category": "multi-step-arithmetic",
+    "query": "Step by step: compute 4891 × 3767 × 29 exactly.",
+    "rubric": "The final answer must be 534,307,513 (534307513)."
+  },
+  {
+    "id": "v2-hint-02",
+    "tier": "hard",
+    "category": "multi-step-arithmetic",
+    "query": "Derive 3^1000 mod 1001.",
+    "rubric": "The final answer must be 991."
+  },
+  {
+    "id": "v2-hint-03",
+    "tier": "hard",
+    "category": "counting",
+    "query": "Step by step: how many integers from 1 to 10000 have digits that sum to exactly 20?",
+    "rubric": "The final answer must be 633."
+  },
+  {
+    "id": "v2-hint-04",
+    "tier": "hard",
+    "category": "counting",
+    "query": "Derive the number of distinct arrangements of the letters of MISSISSIPPI in which no two S's are adjacent.",
+    "rubric": "The final answer must be 7350."
+  },
+  {
+    "id": "v2-hint-05",
+    "tier": "hard",
+    "category": "probability",
+    "query": "Step by step: four fair six-sided dice are rolled. What is the probability the total is exactly 14? Give an exact fraction in lowest terms.",
+    "rubric": "The final answer must be 73/648."
+  },
+  {
+    "id": "v2-hint-06",
+    "tier": "hard",
+    "category": "code-trace",
+    "query": "Debug this: what does the following Python print, and why?\n\ndef f(x, acc=[]):\n    acc.append(x)\n    return len(acc)\n\nprint(f(1), f(2), f(3, []), f(4))",
+    "rubric": "The printed output must be 1 2 1 3, explained by the mutable default list being shared between calls."
+  },
+  {
+    "id": "v2-hint-07",
+    "tier": "hard",
+    "category": "code-trace",
+    "query": "Analyze what this Python prints: print([f() for f in [lambda: i for i in range(3)]])",
+    "rubric": "The printed output must be [2, 2, 2], because each lambda looks up i after the comprehension finishes."
+  },
+  {
+    "id": "v2-hint-08",
+    "tier": "hard",
+    "category": "logic",
+    "query": "Analyze this puzzle. Knights always tell the truth, knaves always lie. A says: 'B is a knave.' B says: 'A and C are the same type.' C says: 'B is a knight.' What is each of A, B and C?",
+    "rubric": "The answer must state: A is a knight, B is a knave, C is a knave."
+  },
+  {
+    "id": "v2-hint-09",
+    "tier": "hard",
+    "category": "graph",
+    "query": "Step by step: in an undirected graph with weighted edges A-B 4, A-C 2, B-C 5, B-D 10, C-E 3, E-D 4, D-F 11, E-F 9, C-F 15, what is the length of the shortest path from A to F?",
+    "rubric": "The final answer must be 14."
+  },
+  {
+    "id": "v2-hint-10",
+    "tier": "hard",
+    "category": "number-theory",
+    "query": "Derive the number of trailing zeros of 30! when written in base 12.",
+    "rubric": "The final answer must be 13."
+  },
+  {
+    "id": "v2-hint-11",
+    "tier": "hard",
+    "category": "counting",
+    "query": "Step by step: in how many ways can you make 100 cents from pennies, nickels, dimes and quarters?",
+    "rubric": "The final answer must be 242."
+  },
+  {
+    "id": "v2-hint-12",
+    "tier": "hard",
+    "category": "calendar",
+    "query": "Step by step: how many Friday the 13ths are there from January 2027 through December 2035, inclusive?",
+    "rubric": "The final answer must be 14."
+  },
+  {
+    "id": "v2-nohint-01",
+    "tier": "hard",
+    "category": "calendar",
+    "query": "What day of the week is 17 March 2193?",
+    "rubric": "The final answer must be Sunday."
+  },
+  {
+    "id": "v2-nohint-02",
+    "tier": "hard",
+    "category": "counting",
+    "query": "How many primes are there between 1000 and 1100?",
+    "rubric": "The final answer must be 16."
+  },
+  {
+    "id": "v2-nohint-03",
+    "tier": "hard",
+    "category": "arithmetic",
+    "query": "What is the sum of the decimal digits of 2^100?",
+    "rubric": "The final answer must be 115."
+  },
+  {
+    "id": "v2-nohint-04",
+    "tier": "hard",
+    "category": "counting",
+    "query": "How many subsets of {1, 2, ..., 15} have elements summing to exactly 40?",
+    "rubric": "The final answer must be 401."
+  },
+  {
+    "id": "v2-nohint-05",
+    "tier": "hard",
+    "category": "counting",
+    "query": "How many derangements are there of 9 objects?",
+    "rubric": "The final answer must be 133496."
+  },
+  {
+    "id": "v2-nohint-06",
+    "tier": "hard",
+    "category": "arithmetic",
+    "query": "What is the smallest n for which n! has more than 1000 decimal digits?",
+    "rubric": "The final answer must be 450."
+  },
+  {
+    "id": "v2-nohint-07",
+    "tier": "hard",
+    "category": "puzzle",
+    "query": "41 people stand in a circle numbered 1 to 41. Starting from person 1, every 3rd person is removed (3, 6, 9, ...) until one remains. What is the survivor's number?",
+    "rubric": "The final answer must be 31."
+  },
+  {
+    "id": "v2-nohint-08",
+    "tier": "hard",
+    "category": "letter-counting",
+    "query": "How many times does the letter e appear in: 'nevertheless, seventeen elephants entered the reference library every evening'?",
+    "rubric": "The final answer must be 22."
+  },
+  {
+    "id": "v2-nohint-09",
+    "tier": "hard",
+    "category": "arithmetic",
+    "query": "Give the 41st through 46th digits after the decimal point of 1/97.",
+    "rubric": "The final answer must be 938144."
+  },
+  {
+    "id": "v2-nohint-10",
+    "tier": "hard",
+    "category": "arithmetic",
+    "query": "What is the least common multiple of the integers 1 through 20?",
+    "rubric": "The final answer must be 232792560."
+  },
+  {
+    "id": "v2-nohint-11",
+    "tier": "hard",
+    "category": "string",
+    "query": "Reverse this string exactly, character by character: 'the quick brown fox jumps over the lazy dog'",
+    "rubric": "The answer must give exactly 'god yzal eht revo spmuj xof nworb kciuq eht'."
+  },
+  {
+    "id": "v2-nohint-12",
+    "tier": "hard",
+    "category": "calendar",
+    "query": "How many days are there from 1 January 2026 to 29 February 2032, counting neither endpoint?",
+    "rubric": "The final answer must be 2249."
+  }
+]
