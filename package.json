@@ -11,7 +11,8 @@
     "embed:golden": "tsx scripts/embed-golden.ts",
     "judge:golden": "tsx scripts/judge-golden.ts",
     "eval": "tsx eval/run.ts",
-    "bench": "tsx scripts/bench.ts"
+    "bench": "tsx scripts/bench.ts",
+    "judge:routing": "tsx scripts/judge-routing.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
