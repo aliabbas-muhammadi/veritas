@@ -5,6 +5,7 @@
  * let the cache gate run without a key.
  *
  *   ANTHROPIC_API_KEY=sk-ant-... npm run judge:routing
+ *   ROUTING_SET=v2 npm run judge:routing   # the harder set → data/routing-verdicts-v2.json
  *
  * Re-run this after editing eval/routing-golden.json. Per item it records the
  * cheap and the strong model's answer with their real token usage, then has the
@@ -23,7 +24,7 @@ import { costUsd, priced } from "@/lib/gateway/pricing";
 import { CHEAP, STRONG } from "@/lib/gateway/router";
 
 type GoldenItem = { id: string; tier: string; category: string; query: string; rubric: string };
-type Answer = { pass: boolean; in: number; out: number; truncated: boolean; answer: string };
+type Answer = { pass: boolean; in: number; out: number; truncated: boolean; answer: string; judgeRetried?: true };
 type Verdict = { cheap: Answer; strong: Answer };
 type VerdictFile = {
   judge: string;
@@ -37,7 +38,9 @@ type VerdictFile = {
 const ANSWER_MAX_TOKENS = 4096;
 const JUDGE_MAX_TOKENS = 8;
 const BUDGET_USD = Number(process.env.ROUTING_BUDGET_USD ?? 5);
-const outPath = join(process.cwd(), "data", "routing-verdicts.json");
+const SET = process.env.ROUTING_SET === "v2" ? "-v2" : "";
+const goldenPath = join(process.cwd(), "eval", `routing-golden${SET}.json`);
+const outPath = join(process.cwd(), "data", `routing-verdicts${SET}.json`);
 const partialPath = `${outPath}.partial`;
 
 const provider = new AnthropicProvider();
@@ -72,9 +75,18 @@ function judgePrompt(item: GoldenItem, answer: string): string {
 async function grade(item: GoldenItem, model: string): Promise<Answer> {
   const { text, usage } = await complete(model, item.query, ANSWER_MAX_TOKENS);
   const truncated = usage.outputTokens >= ANSWER_MAX_TOKENS;
-  const verdict = (await complete(STRONG, judgePrompt(item, text), JUDGE_MAX_TOKENS)).text.trim().toUpperCase().replace(/[.!]$/, "");
+  const ask = async (prompt: string) =>
+    (await complete(STRONG, prompt, JUDGE_MAX_TOKENS)).text.trim().toUpperCase().replace(/[.!]$/, "");
+  let verdict = await ask(judgePrompt(item, text));
+  let judgeRetried = false;
+  if (verdict !== "PASS" && verdict !== "FAIL") {
+    // The judge sometimes starts solving the problem itself. One retry that says the
+    // rubric is authoritative; a second non-verdict still aborts. Recorded per answer.
+    judgeRetried = true;
+    verdict = await ask(`${judgePrompt(item, text)}\nThe rubric's expected answer is authoritative: do not work the problem. Your reply must be the single word PASS or FAIL.`);
+  }
   if (verdict !== "PASS" && verdict !== "FAIL") throw new Error(`${item.id}/${model}: judge replied ${JSON.stringify(verdict)}`);
-  return { pass: verdict === "PASS", in: usage.inputTokens, out: usage.outputTokens, truncated, answer: text };
+  return { pass: verdict === "PASS", in: usage.inputTokens, out: usage.outputTokens, truncated, answer: text, ...(judgeRetried ? { judgeRetried: true as const } : {}) };
 }
 
 async function main() {
@@ -84,7 +96,7 @@ async function main() {
   }
   for (const model of [CHEAP, STRONG]) if (!priced(model)) throw new Error(`${model} has no price in data/pricing.json`);
 
-  const golden = JSON.parse(readFileSync(join(process.cwd(), "eval", "routing-golden.json"), "utf8")) as GoldenItem[];
+  const golden = JSON.parse(readFileSync(goldenPath, "utf8")) as GoldenItem[];
   const file: VerdictFile = existsSync(partialPath)
     ? (JSON.parse(readFileSync(partialPath, "utf8")) as VerdictFile)
     : {
@@ -107,7 +119,7 @@ async function main() {
     console.log(`${item.id.padEnd(18)} cheap ${v.cheap.pass ? "PASS" : "FAIL"}  strong ${v.strong.pass ? "PASS" : "FAIL"}  $${spent.toFixed(3)}`);
   }
   renameSync(partialPath, outPath);
-  console.log(`Wrote ${golden.length} routing verdicts → data/routing-verdicts.json ($${spent.toFixed(3)})`);
+  console.log(`Wrote ${golden.length} routing verdicts → ${outPath} ($${spent.toFixed(3)})`);
 }
 
 main().catch((err) => {
