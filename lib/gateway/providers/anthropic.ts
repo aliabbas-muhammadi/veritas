@@ -15,6 +15,7 @@ const VERSION = "2023-06-01";
 // only the models released before it get the caller's sampling parameters.
 // ponytail: an allow-list of older ids, so an unknown newer model gets none; extend it only for an older id.
 const ACCEPTS_SAMPLING = /^claude-(?:3|haiku-4-5|sonnet-4|opus-4-(?:[0-6](?!\d)|\d{8}))/;
+export const acceptsSampling = (model: string) => ACCEPTS_SAMPLING.test(model);
 
 type AnthropicDelta = { type?: string; text?: string };
 type AnthropicStreamEvent = {
@@ -49,7 +50,7 @@ export class AnthropicProvider implements Provider {
       body: JSON.stringify({
         model: req.model,
         max_tokens: req.maxTokens,
-        ...(ACCEPTS_SAMPLING.test(req.model) ? { temperature: req.temperature ?? 0, top_p: req.topP } : {}),
+        ...(acceptsSampling(req.model) ? { temperature: req.temperature ?? 0, top_p: req.topP } : {}),
         system: req.system,
         stream: true,
         messages: req.messages.map((m) => ({ role: m.role, content: m.content })),
