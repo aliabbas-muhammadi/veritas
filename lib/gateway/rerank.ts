@@ -19,6 +19,7 @@
  * paraphrases ("...without medication" ≈ "drug-free...") are intentionally left
  * out of Tier A and owned by the judge.
  */
+import { acceptsSampling } from "./providers/anthropic";
 
 // ── Tier A: deterministic, keyless ──────────────────────────────────────────
 
@@ -116,7 +117,7 @@ export function deterministicReject(a: string, b: string): boolean {
 
 // ── Tier B: Haiku intent judge (needs ANTHROPIC_API_KEY) ────────────────────
 
-const JUDGE_MODEL = process.env.GUARD_JUDGE_MODEL || process.env.GATEWAY_PRIMARY_MODEL || "claude-haiku-4-5";
+const judgeModel = () => process.env.GUARD_JUDGE_MODEL || process.env.GATEWAY_PRIMARY_MODEL || "claude-haiku-4-5";
 
 export function judgeAvailable(): boolean {
   return !!process.env.ANTHROPIC_API_KEY;
@@ -141,9 +142,10 @@ export async function llmJudgeGuard(a: string, b: string): Promise<boolean> {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model: JUDGE_MODEL,
+        model: judgeModel(),
         max_tokens: 4,
-        temperature: 0,
+        // Newer models 400 on temperature, and a 400 here fails every cache hit closed.
+        ...(acceptsSampling(judgeModel()) ? { temperature: 0 } : {}),
         system: JUDGE_SYSTEM,
         messages: [{ role: "user", content: `FIRST: ${a}\nSECOND: ${b}` }],
       }),
