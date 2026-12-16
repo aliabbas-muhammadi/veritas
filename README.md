@@ -1,28 +1,29 @@
-# Veritas — an LLM gateway whose cache is proven correct
+# Veritas · Measuring wrong answers in a semantic cache
 
-A provider-agnostic LLM gateway with a **two-tier semantic cache whose
-false-positive rate is measured, not assumed.** The whole industry reports a
-cache *hit rate*; almost nobody reports cache-hit *precision* — so a "90% hit
-rate" can quietly include answers that are wrong. (GPTCache, for instance,
-publishes hit-ratio and recall but no precision; it's structurally blind to the
-worst failure.) Veritas scores the metric they omit and **gates CI on it**.
+Two prompts can be nearly identical and need opposite answers. Veritas is an LLM
+gateway that checks whether a cached answer still applies before serving it.
 
-> **Status: P1–P6 — cache, guard, observability, failover, a deepened eval, and a live playground, all measured.** The repo runs green keyless (the
-> eval prints the precision/false-positive table + threshold sweep + learned-threshold experiment and gates CI).
-> The live pipeline is verified end-to-end: a paraphrase is served from cache, a
-> near-identical *negation* is correctly blocked, and a forced outage fails over
-> before the first token. Every number is real and reproducible via `npm run
-> eval`, never a placeholder.
+**Try the evaluation without API keys** from the repository root with Node 20 or later.
 
-### Headline result (75 adversarial pairs, real `text-embedding-3-small`)
+```sh
+npm ci
+npm run eval -- --explain
+```
 
-A fixed cosine threshold **cannot** separate correct paraphrase-hits from wrong
-negation-hits — on real embeddings the negations score *higher* than the
-legitimate paraphrases ("is coffee **bad**…" 0.93 / "is medication **unsafe**…"
-0.95 vs paraphrases 0.81–0.90). So the naive semantic cache at τ=0.92 has a **~30%
-false-positive rate** — it serves the wrong answer nearly a third of the times it fires.
+The evaluation replays committed embeddings and judge decisions. Each error
+includes the cached prompt, incoming query and decision stage. Look for
+`prevented wrong hit` to see where a guard helped and `missed match` to
+see which equivalent questions would still cost a model call.
 
-The two-tier guard fixes it, and the lift is measured:
+## What happens on 75 labelled pairs?
+
+At a cosine threshold of 0.92, **13 of the 25 hits were wrong (52%)** before
+guarding. The false-positive rate uses a different denominator. Of the 44
+pairs that required different answers, 13 were accepted (29.5%).
+
+The full guard blocked all 13 on this dataset. It still missed 19 of the 31
+equivalent pairs. These are replay results on a small adversarial set, not a
+production error bound.
 
 | pipeline (τ=0.92) | precision | recall | FP rate |
 | --- | --- | --- | --- |
@@ -30,23 +31,15 @@ The two-tier guard fixes it, and the lift is measured:
 | + deterministic guard (keyless) | 0.80 | 0.39 | 6.8% |
 | **+ Haiku intent judge (shipped)** | **1.00** | 0.39 | **0%** |
 
-And the guard **dominates the whole curve** — precision 1.00 / FP 0% at *every*
-threshold — so with the judge you can lower τ to **0.72 for recall 0.97 at FP 0%**, where the raw
-cache's FP rate is ~75%. (The raw cache only reaches FP 0% at τ=0.96, where recall
-collapses to 0.32.) The deterministic tier catches lexical flips for free
-(good/bad, legal/illegal, today/tomorrow, 2023/2024); the answer-grounded Haiku
-judge catches the semantic ones it can't ("avoid learning X", "is it vegan?" vs
-"does it contain animal products?", swapped unit conversions). This is the vCache /
-MeanCache finding reproduced on our own data — and the guard that answers it. (The
-lone remaining miss is a fundamental embedding limit: "GIL" and "global interpreter
-lock" embed at cosine 0.56, too far apart to ever be a candidate.)
+At τ = 0.72, the guarded cache recovered **30 of 31** equivalent pairs.
+The unguarded cache accepted **39 of 44** wrong matches (88.6%). Try it
+with `CACHE_THRESHOLD=0.72 npm run eval -- --explain`. The remaining miss pairs
+“GIL” with “global interpreter lock”, below the retrieval threshold.
 
-**Is the judge necessary, or can a learned threshold replace it?** A leave-one-out
-logistic regression on cheap features (cosine, deterministic-flip) answers it: no
-judge-free rule beats recall **0.32 at FP 0%** — the decision is monotonic in
-cosine, and there's nothing to learn when negations outscore paraphrases — while
-the judge reaches **0.97** at the same safety, a **3.0× recall gap** that is the
-judge's measured, irreplaceable value. (`npm run eval` prints this experiment.)
+The threshold sweep and both leave-one-out logistic models in this evaluation
+reached 0.32 recall without false positives when used without a judge. These
+comparisons use the same labelled set to select the operating point. Validate
+a threshold on held-out examples from your own workload before using it.
 
 ## Why this matters
 
@@ -95,9 +88,9 @@ npm run eval        # keyless: scores cache-hit precision / recall / FP rate,
 | metric | meaning | status |
 | --- | --- | --- |
 | cache-hit precision | of hits served, how many were correct | +semantic 0.48 → **+guard 1.00** (τ=0.92) |
-| **false-positive rate** | how often a wrong cached answer is served | +semantic 30% → **+guard 0%** (τ=0.92) |
+| **false-positive rate** | fraction of non-equivalent pairs accepted | +semantic 30% → **+guard 0%** (τ=0.92) |
 | rerank-guard lift | precision before → after the guard | 0.48 → 0.80 (det) → **1.00** (judge) |
-| recall at FP 0% (τ=0.72) | evaluated with the judge enabled — precision 1.00 | **0.97** (judge) vs **0.32** (any judge-free cut), 3.0× |
+| recall at FP 0% (τ=0.72) | evaluated with the judge enabled — precision 1.00 | **0.97** (judge) vs **0.32** (tested judge-free baselines), 3.0× |
 | p50/p95 latency · TTFT | from `npm run bench` (26-req stream) | TTFT p50 ~0.9s / p95 ~1.8s · cache replay ~0 ms |
 | cost saved | cache hit = $0; from `npm run bench` | 38% hit-rate → **42% of provider spend avoided** |
 | failover rescued rate | outages caught before the first token | live: provider outage → served by fallback |
