@@ -122,6 +122,29 @@ function printArm(label: string, m: Metrics) {
   );
 }
 
+// Use the same decisions as the CI gate, including the exact-match bypass.
+function explainErrors(raw: Metrics, guarded: Metrics, hit: Arm) {
+  for (const [label, m] of [["Raw", raw], ["Guarded", guarded]] as const) {
+    const served = m.tp + m.fp;
+    const negatives = m.fp + m.tn;
+    console.log(
+      `${label}: ${m.fp}/${served} served hits wrong (${served ? pct(m.fp / served) : "n/a"}), ` +
+      `${m.fp}/${negatives} non-equivalent pairs accepted (${negatives ? pct(m.fpRate) : "n/a"})`,
+    );
+  }
+  const semantic = armSemantic(OPERATING_TAU);
+  for (const it of items) {
+    const rawHit = semantic(it);
+    const finalHit = hit(it);
+    if (rawHit === it.equivalent && finalHit === it.equivalent) continue;
+    const outcome = finalHit ? "wrong hit" : it.equivalent ? "missed match" : "prevented wrong hit";
+    const stage = exactHit(it) ? "exact" : !rawHit ? "below threshold" :
+      finalHit ? "accepted" : (guard?.verdicts[it.id]?.det ?? !detKeep(it)) ? "deterministic rejection" : "judge rejection";
+    console.log(`[${it.id}] ${outcome} · ${stage} · cosine ${f3(semSim(it))}`);
+    console.log(`  cached: ${it.base}\n  query:  ${it.probe}`);
+  }
+}
+
 function main() {
   console.log("Veritas — cache-correctness eval");
   console.log(
@@ -143,6 +166,10 @@ function main() {
   printArm("+detguard", det);
   if (llm) printArm("+llmguard", llm);
   console.log("-".repeat(82));
+
+  if (process.argv.includes("--explain")) {
+    explainErrors(semantic, llm ?? det, llm ? armLlmGuard(OPERATING_TAU) : armDetGuard(OPERATING_TAU));
+  }
 
   // The headline: precision lift as each guard is added.
   const lift = llm
