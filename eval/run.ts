@@ -65,9 +65,20 @@ const guard: GuardFile | null = existsSync(guardPath)
   ? (JSON.parse(readFileSync(guardPath, "utf8")) as GuardFile)
   : null;
 
-const OPERATING_TAU = Number(process.env.CACHE_THRESHOLD ?? "0.92");
-const FP_BUDGET = Number(process.env.FP_BUDGET ?? "0.02");
-const PRECISION_GATE = Number(process.env.PRECISION_GATE ?? "0.95");
+// A comparison against NaN is always false, silently disabling a gate.
+function evalSetting(name: string, fallback: number, min = 0): number {
+  const raw = process.env[name];
+  if (raw === undefined) return fallback;
+  const value = Number(raw);
+  if (!raw.trim() || !Number.isFinite(value) || value < min || value > 1) {
+    throw new Error(`${name} must be a finite number between ${min} and 1`);
+  }
+  return value;
+}
+
+const OPERATING_TAU = evalSetting("CACHE_THRESHOLD", 0.92, -1);
+const FP_BUDGET = evalSetting("FP_BUDGET", 0.02);
+const PRECISION_GATE = evalSetting("PRECISION_GATE", 0.95);
 
 function vec(key: string): number[] {
   const v = emb.vectors[key];
