@@ -151,20 +151,31 @@ _Measured on the 75-pair adversarial set (`eval/golden.json`), real OpenAI embed
 
 ## Run
 
+From a clean checkout, replay the published evaluation without API keys.
+
+```sh
+npm ci
+npm run eval -- --explain
+npm run dev
 ```
-npm install
-npm run embed:golden     # builds data/golden-embeddings.json (uses OPENAI_API_KEY
-                         # if set; otherwise a deterministic local bootstrap)
-npm run judge:golden     # builds data/golden-guard.json (Haiku intent verdicts;
-                         # ANTHROPIC_API_KEY for the full guard, else Tier-A only)
-npm run eval             # precision/FP table + threshold sweep + learned-threshold
-                         # experiment, gates CI keyless
-npm run bench            # live cost/latency benchmark (needs keys): hit-rate,
-                         # TTFT/total percentiles, $ spent vs saved
-npm run dev              # POST /api/chat — streams NDJSON (mock provider if no keys);
-                         # visit /playground for the guided live tour (set
-                         # SEMANTIC_CACHE=on GUARD_JUDGE=on for the cache + guard)
-```
+
+Open `/playground` for the guided tour. The gateway uses a mock provider without keys.
+The live latency and cost benchmark (`npm run bench`) requires provider keys.
+
+### Regenerating evaluation data
+
+Skip this step when reproducing the published results. Both commands **overwrite
+tracked files**. Use a separate checkout for experiments. With keys configured,
+these commands make billable provider calls.
+
+| Command | File replaced | Without the corresponding key |
+| --- | --- | --- |
+| `npm run embed:golden` | `data/golden-embeddings.json` | Without `OPENAI_API_KEY`, writes 150 local trigram vectors for the 75 pairs. |
+| `npm run judge:golden` | `data/golden-guard.json` | Without `ANTHROPIC_API_KEY`, writes deterministic decisions only, skipping the model judge. |
+
+Check which inputs changed with `git diff --stat -- data/golden-embeddings.json data/golden-guard.json` before comparing results.
+
+To enable the live cache and judge, set `SEMANTIC_CACHE=on` and `GUARD_JUDGE=on` with the relevant provider keys.
 
 The live semantic cache is off by default and its default threshold is 0.92.
 The 0.72 result above is from the eval; use that threshold only with the judge
