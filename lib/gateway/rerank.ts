@@ -82,8 +82,15 @@ const SCOPE_CLASSES: string[][] = [
 const touches = (set: Set<string>, words: string[]) => words.some((w) => set.has(w));
 const members = (set: Set<string>, words: string[]) => words.filter((w) => set.has(w)).sort().join(",");
 
-/** True ⇒ the two queries confidently differ in intent; the hit must be rejected. */
+function foldedText(text: string): string {
+  return text.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/** Reject known intent changes and ambiguous case or spacing changes. */
 export function deterministicReject(a: string, b: string): boolean {
+  // "1 MW" and "1 mW" can embed almost identically but differ by nine orders of magnitude.
+  if (a !== b && foldedText(a) === foldedText(b)) return true;
+
   const ta = tokenSet(a);
   const tb = tokenSet(b);
 

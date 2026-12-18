@@ -15,6 +15,15 @@ includes the cached prompt, incoming query and decision stage. Look for
 `prevented wrong hit` to see where a guard helped and `missed match` to
 see which equivalent questions would still cost a model call.
 
+### Try a cache collision without an API key
+
+Run `node --import tsx --test tests/cacheText.test.ts`. The test gives
+`Convert 1 MW to watts` and `Convert 1 mW to watts` identical vectors.
+The answers differ by a factor of a billion. A verbatim repeat hits the
+exact cache. Changing the case misses that cache, then the guard rejects
+the semantic match even at cosine 1. This deliberately trades some reuse
+for correctness when only case or whitespace differs.
+
 ## What happens on 75 labelled pairs?
 
 At a cosine threshold of 0.92, **13 of the 25 hits were wrong (52%)** before
@@ -51,7 +60,7 @@ confident, wrong, cached answer. The only honest way to ship one is to **measure
 how often it does that** and refuse to ship if it's too often.
 
 - **Two-tier cache.** Tier-1 exact match on a *scoped* hash (system + conversation
-  history + query + model + sampling params) — 100% precise, free. Tier-2 embedding cosine for
+  history + query + model + sampling params). Text is matched verbatim. Tier-2 embedding cosine for
   paraphrases — where false positives live.
 - **An adversarial eval.** A labeled golden set of pairs: paraphrases that
   *should* hit, and negation / different-answer / scope-flip pairs that *must

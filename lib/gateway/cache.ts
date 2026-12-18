@@ -1,7 +1,7 @@
 /**
  * The two-tier semantic cache — the project's hero.
  *
- *   Tier 1  EXACT     O(1) lookup on the scoped hash. 100% precise, free. Catches
+ *   Tier 1  EXACT     O(1) lookup on the scoped hash. No model call. Catches
  *                     the large fraction of traffic that is verbatim repeats.
  *   Tier 2  SEMANTIC  cosine match of the query embedding against cached entries
  *                     *of the same scope*, above a threshold τ. Catches
