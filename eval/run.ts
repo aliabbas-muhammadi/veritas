@@ -30,7 +30,6 @@ import { join } from "node:path";
 import golden from "./golden.json";
 import index from "@/data/golden-embeddings.json";
 import { cosine } from "@/lib/gateway/similarity";
-import { canonical } from "@/lib/gateway/scopeKey";
 import { deterministicReject } from "@/lib/gateway/rerank";
 import { looProbs } from "@/lib/gateway/boundary";
 import routingGolden from "./routing-golden.json";
@@ -87,7 +86,7 @@ function vec(key: string): number[] {
 }
 
 // ── Decision predicates ─────────────────────────────────────────────────────
-const exactHit = (it: GoldenItem) => canonical(it.base) === canonical(it.probe);
+const exactHit = (it: GoldenItem) => it.base === it.probe;
 const semSim = (it: GoldenItem) => cosine(vec(`${it.id}:base`), vec(`${it.id}:probe`));
 const detKeep = (it: GoldenItem) => !deterministicReject(it.base, it.probe);
 function guardKeep(it: GoldenItem): boolean {

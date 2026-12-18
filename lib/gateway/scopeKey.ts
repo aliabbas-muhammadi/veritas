@@ -9,11 +9,6 @@ import { createHash } from "node:crypto";
 import type { ChatRequest, Message } from "./providers/types";
 import type { CacheKey } from "./types";
 
-/** Canonicalize free text so trivial whitespace/case noise isn't a cache miss. */
-export function canonical(s: string): string {
-  return s.trim().toLowerCase().replace(/\s+/g, " ");
-}
-
 /** The last user turn — the thing we actually cache and embed. */
 export function lastUserQuery(messages: Message[]): string {
   for (let i = messages.length - 1; i >= 0; i--) {
@@ -24,11 +19,11 @@ export function lastUserQuery(messages: Message[]): string {
 }
 
 export function scopeKey(req: ChatRequest): CacheKey {
-  const system = canonical(req.system ?? "");
-  const query = canonical(lastUserQuery(req.messages));
+  const system = req.system ?? "";
+  const query = lastUserQuery(req.messages);
   const lastUserIndex = req.messages.findLastIndex((m) => m.role === "user");
   const history = JSON.stringify(
-    req.messages.map((m, i) => [m.role, i === lastUserIndex ? null : canonical(m.content)]),
+    req.messages.map((m, i) => [m.role, i === lastUserIndex ? null : m.content]),
   );
   const model = req.model;
   // Bucket temperature to 0.1 — exact floats are sampling noise, not intent.
