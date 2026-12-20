@@ -10,11 +10,18 @@ export async function* sseEvents(
   const reader = body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let previousChunkEndedInCR = false;
   try {
     for (;;) {
       const { value, done } = await reader.read();
       if (done) break;
-      buffer += decoder.decode(value, { stream: true });
+      let chunk = decoder.decode(value, { stream: true });
+      if (!chunk) continue;
+      // SSE accepts LF, CRLF and CR. A CRLF pair can straddle two reads.
+      const endsInCR = chunk.endsWith("\r");
+      if (previousChunkEndedInCR && chunk.startsWith("\n")) chunk = chunk.slice(1);
+      previousChunkEndedInCR = endsInCR;
+      buffer += chunk.replace(/\r\n?/g, "\n");
       let sep: number;
       // SSE messages are separated by a blank line.
       while ((sep = buffer.indexOf("\n\n")) !== -1) {
