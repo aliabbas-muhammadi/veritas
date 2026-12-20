@@ -64,12 +64,19 @@ export class AnthropicProvider implements Provider {
     let first = true;
     let usage: Usage | undefined;
     for await (const { event, data } of sseEvents(res.body)) {
-      if (data === "[DONE]") break;
+      if (data === "[DONE]") {
+        yield { type: "done", model: req.model, usage };
+        return;
+      }
       let ev: AnthropicStreamEvent;
       try {
         ev = JSON.parse(data) as AnthropicStreamEvent;
       } catch {
         continue;
+      }
+      if (event === "message_stop") {
+        yield { type: "done", model: req.model, usage };
+        return;
       }
       if (event === "content_block_delta" && ev.delta?.type === "text_delta") {
         if (first) {
@@ -88,6 +95,6 @@ export class AnthropicProvider implements Provider {
         throw new Error(`anthropic stream error: ${data}`);
       }
     }
-    yield { type: "done", model: req.model, usage };
+    throw new Error("anthropic stream ended before message_stop");
   }
 }

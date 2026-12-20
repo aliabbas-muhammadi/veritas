@@ -55,7 +55,10 @@ export class OpenAIProvider implements Provider {
     let first = true;
     let usage: Usage | undefined;
     for await (const { data } of sseEvents(res.body)) {
-      if (data === "[DONE]") break;
+      if (data === "[DONE]") {
+        yield { type: "done", model: req.model, usage };
+        return;
+      }
       let chunk: OpenAIChunk;
       try {
         chunk = JSON.parse(data) as OpenAIChunk;
@@ -77,6 +80,6 @@ export class OpenAIProvider implements Provider {
         };
       }
     }
-    yield { type: "done", model: req.model, usage };
+    throw new Error("openai stream ended before [DONE]");
   }
 }

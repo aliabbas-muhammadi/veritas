@@ -183,7 +183,11 @@ export async function* runGateway(
     return;
   }
 
-  put(key, provider.name, queryEmbedding, collected, usage);
+  // The offline demo can cache its own replies. During a live outage the mock
+  // is only a placeholder; the next request should retry the configured chain.
+  if (!(rescued && provider.name === "mock")) {
+    put(key, provider.name, queryEmbedding, collected, usage);
+  }
 
   const totalMs = Date.now() - start;
   const ttftMs = firstAt ? firstAt - start : undefined;
