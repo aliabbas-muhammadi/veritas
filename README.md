@@ -195,6 +195,29 @@ off committed embeddings — so `build`, `lint`, and `eval` are all green keyles
 exactly what CI runs. Add `ANTHROPIC_API_KEY` (primary) and/or `OPENAI_API_KEY`
 (embeddings + fallback) for the live pipeline.
 
+## Public demo limits and spending controls
+
+`/api/chat` is a public endpoint. Its built-in guards bound one request and are
+defence-in-depth only:
+
+- server-controlled allowlist of cheap demo models (`mock`, Haiku 4.5, `gpt-4o-mini`);
+  a caller cannot choose another model or override provider configuration;
+- max 512 output tokens, 12 messages, 4,000 chars/message, 12,000 chars total,
+  and 2,000 chars of system prompt; 64 KiB request-body limit;
+- 30-second request timeout, at most 6 concurrent streams per instance;
+- 20 requests/minute per **trusted Vercel ingress identity** (`x-vercel-forwarded-for`),
+  with a bounded in-memory table; outside Vercel all callers share the
+  `unresolved` bucket.
+
+**The in-memory rate limiter is per serverless instance and is NOT a reliable
+global spending limit.** Serverless instances scale out, restart and do not share
+memory. Set a provider-enforced monthly spend limit as the real aggregate cap
+(Anthropic Console workspace/org monthly spend limit; OpenAI project/API-key
+monthly limit with "Enforce a hard limit" enabled), use dedicated project/workspace
+keys for this demo, and turn off auto-reload. The failover demo switch
+(`forceOutage` in the request body) is ignored unless the deployment sets
+`GATEWAY_DEMO_OUTAGE_CONTROL=on`.
+
 ## License
 
 Proprietary — published for reference and review only. See `LICENSE`.
