@@ -12,7 +12,7 @@ export class MockProvider implements Provider {
   readonly defaultModel = "mock";
 
   canServe(): boolean {
-    return true; // the offline mock echoes whatever model was requested
+    return false; // Always label simulated answers with the actual provider model.
   }
 
   available(): boolean {
@@ -24,15 +24,14 @@ export class MockProvider implements Provider {
       [...req.messages].reverse().find((m) => m.role === "user")?.content.trim() ?? "";
     const answer =
       `You asked: "${q}". This is a deterministic offline (mock) response from the ` +
-      `Veritas gateway — no provider key is set, so nothing was billed. Set ` +
-      `ANTHROPIC_API_KEY or OPENAI_API_KEY to route this to a live model.`;
-    const tokens = answer.match(/\S+\s*/g) ?? [answer];
+      `Veritas gateway. This reply was generated locally.`;
+    const tokens = (answer.match(/\S+\s*/g) ?? [answer]).slice(0, req.maxTokens);
 
     yield { type: "first_token", at: Date.now() };
     for (const t of tokens) yield { type: "text", text: t };
     yield {
       type: "done",
-      model: req.model,
+      model: this.defaultModel,
       usage: { inputTokens: Math.ceil(q.length / 4), outputTokens: tokens.length },
     };
   }

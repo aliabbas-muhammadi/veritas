@@ -6,15 +6,23 @@
  */
 export async function* sseEvents(
   body: ReadableStream<Uint8Array>,
+  signal?: AbortSignal,
 ): AsyncGenerator<{ event?: string; data: string }> {
   const reader = body.getReader();
-  const decoder = new TextDecoder();
+  const cancel = () => { void reader.cancel().catch(() => {}); };
+  signal?.addEventListener("abort", cancel, { once: true });
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
   let buffer = "";
   let previousChunkEndedInCR = false;
   try {
     for (;;) {
+      signal?.throwIfAborted();
       const { value, done } = await reader.read();
+      signal?.throwIfAborted();
       if (done) break;
+      bytes += value.byteLength;
+      if (bytes > 1024 * 1024) throw new Error("Provider stream limit exceeded");
       let chunk = decoder.decode(value, { stream: true });
       if (!chunk) continue;
       // SSE accepts LF, CRLF and CR. A CRLF pair can straddle two reads.
@@ -50,14 +58,8 @@ export async function* sseEvents(
       if (dataLines.length) yield { event, data: dataLines.join("\n") };
     }
   } finally {
+    signal?.removeEventListener("abort", cancel);
+    cancel();
     reader.releaseLock();
-  }
-}
-
-export async function safeText(res: Response): Promise<string> {
-  try {
-    return (await res.text()).slice(0, 300);
-  } catch {
-    return "";
   }
 }

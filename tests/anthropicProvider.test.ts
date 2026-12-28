@@ -11,7 +11,11 @@ async function sentBody(model: string): Promise<Record<string, unknown>> {
   try {
     globalThis.fetch = async (_url, init) => {
       body = JSON.parse(String(init?.body));
-      return new Response("event: message_stop\ndata: {}\n\n");
+      return new Response(
+        'event: content_block_delta\ndata: {"delta":{"type":"text_delta","text":"hello"}}\n\n' +
+        'event: message_delta\ndata: {"delta":{"stop_reason":"end_turn"}}\n\n' +
+        'event: message_stop\ndata: {}\n\n',
+      );
     };
     const provider = new AnthropicProvider();
     const events = provider.stream({

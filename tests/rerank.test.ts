@@ -8,7 +8,7 @@ test("judge accepts only an explicit YES verdict", async () => {
   process.env.ANTHROPIC_API_KEY = "test-key";
   try {
     for (const [reply, expected] of [["YES", true], ["NO", false], ["MAYBE", false], ["", false]] as const) {
-      globalThis.fetch = async () => new Response(JSON.stringify({ content: [{ type: "text", text: reply }] }));
+      globalThis.fetch = async () => new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "text", text: reply }] }));
       assert.equal(await llmJudgeGuard("first", "second"), expected, reply);
     }
   } finally {
@@ -29,7 +29,7 @@ test("judge sends no temperature to a model that rejects it, and keeps it for Ha
       let body: Record<string, unknown> = {};
       globalThis.fetch = async (_url, init) => {
         body = JSON.parse(String(init?.body));
-        return new Response(JSON.stringify({ content: [{ type: "text", text: "YES" }] }));
+        return new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "text", text: "YES" }] }));
       };
       await llmJudgeGuard("first", "second");
       assert.equal(body.model, model);

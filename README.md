@@ -101,7 +101,7 @@ npm run eval        # keyless: scores cache-hit precision / recall / FP rate,
 | rerank-guard lift | precision before → after the guard | 0.48 → 0.80 (det) → **1.00** (judge) |
 | recall at FP 0% (τ=0.72) | evaluated with the judge enabled — precision 1.00 | **0.97** (judge) vs **0.32** (tested judge-free baselines), 3.0× |
 | p50/p95 latency · TTFT | from `npm run bench` (26-req stream) | TTFT p50 ~0.9s / p95 ~1.8s · cache replay ~0 ms |
-| cost saved | cache hit = $0; from `npm run bench` | 38% hit-rate → **42% of provider spend avoided** |
+| cost saved | avoided generation only, from `npm run bench` | 38% hit-rate → **42% of estimated generation cost avoided** |
 | failover rescued rate | outages caught before the first token | live: provider outage → served by fallback |
 
 _Measured on the 75-pair adversarial set (`eval/golden.json`), real OpenAI embeddings; cost/latency from `npm run bench`._
@@ -168,7 +168,7 @@ npm run eval -- --explain
 npm run dev
 ```
 
-Open `/playground` for the guided tour. The gateway uses a mock provider without keys.
+Open `/playground` for the guided tour. The public route uses a mock provider by default, even with credentials present.
 The live latency and cost benchmark (`npm run bench`) requires provider keys.
 
 ### Regenerating evaluation data
@@ -184,39 +184,52 @@ these commands make billable provider calls.
 
 Check which inputs changed with `git diff --stat -- data/golden-embeddings.json data/golden-guard.json` before comparing results.
 
-To enable the live cache and judge, set `SEMANTIC_CACHE=on` and `GUARD_JUDGE=on` with the relevant provider keys.
-
-The live semantic cache is off by default and its default threshold is 0.92.
-The 0.72 result above is from the eval; use that threshold only with the judge
-enabled and an Anthropic key available.
-
-With no API keys the gateway serves a deterministic mock answer and the eval runs
-off committed embeddings — so `build`, `lint`, and `eval` are all green keyless,
-exactly what CI runs. Add `ANTHROPIC_API_KEY` (primary) and/or `OPENAI_API_KEY`
-(embeddings + fallback) for the live pipeline.
-
 ## Public demo limits and spending controls
 
-`/api/chat` is a public endpoint. Its built-in guards bound one request and are
-defence-in-depth only:
+Leave `GATEWAY_LIVE_DEMO` unset for a keyless playground. That disables paid
+generation, embeddings and judging even if provider keys exist. Scripts like
+`npm run bench` have independent settings and can still spend money.
 
-- server-controlled allowlist of cheap demo models (`mock`, Haiku 4.5, `gpt-4o-mini`);
-  a caller cannot choose another model or override provider configuration;
-- max 512 output tokens, 12 messages, 4,000 chars/message, 12,000 chars total,
-  and 2,000 chars of system prompt; 64 KiB request-body limit;
-- 30-second request timeout, at most 6 concurrent streams per instance;
-- 20 requests/minute per **trusted Vercel ingress identity** (`x-vercel-forwarded-for`),
-  with a bounded in-memory table; outside Vercel all callers share the
-  `unresolved` bucket.
+Before enabling live traffic, restrict who can reach the demo, verify the
+deployment's ingress and configure dedicated provider limits. Use an
+[Anthropic workspace limit](https://platform.claude.com/docs/en/api/rate-limits)
+and an [enforced OpenAI project or API-key limit](https://developers.openai.com/api/docs/guides/spend-limits).
+Alerts alone allow spending to continue. Enforcement can lag. Check credit
+reload settings separately. Per-instance checks cannot impose a global budget.
 
-**The in-memory rate limiter is per serverless instance and is NOT a reliable
-global spending limit.** Serverless instances scale out, restart and do not share
-memory. Set a provider-enforced monthly spend limit as the real aggregate cap
-(Anthropic Console workspace/org monthly spend limit; OpenAI project/API-key
-monthly limit with "Enforce a hard limit" enabled), use dedicated project/workspace
-keys for this demo, and turn off auto-reload. The failover demo switch
-(`forceOutage` in the request body) is ignored unless the deployment sets
-`GATEWAY_DEMO_OUTAGE_CONTROL=on`.
+Only `GATEWAY_LIVE_DEMO=on` enables configured live providers. The server pins
+Haiku 4.5 and the available GPT-4o mini fallback. An unsafe generation model
+setting selects the offline demo. Client `model` may confirm the selected model
+or request `mock`. Routing overrides never apply here. The outage control
+requires `GATEWAY_DEMO_OUTAGE_CONTROL=on` and an active primary.
+
+- POST JSON to `/api/chat`. The body limit is 64 KiB. Up to 12 plain text turns,
+  at most 4,000 UTF-16 units each, must end in a user turn. A system string
+  is limited to 2,000 units and has no access to provider settings.
+- The normalized messages and system JSON together must fit 8,192 UTF-8 bytes.
+  This bounds multilingual input without a paid token-count call. It does
+  not predict exact billed tokens, which include provider framing.
+- Each generation attempt requests at most 512 output tokens. One miss can
+  make one embedding call, one 4-token judge call and two generation attempts
+  if the primary fails before its first text. No fallback follows partial text.
+- Semantic reuse requires both keys, `SEMANTIC_CACHE=on`, `GUARD_JUDGE=on`,
+  text-embedding-3-small and an allowed Haiku judge. The threshold defaults
+  to 0.92. Values outside 0.72–1 or malformed values disable semantic matching.
+  Generation savings exclude embedding, judge, failure and interruption costs.
+- An HttpOnly secure session cookie separates caches. An absent cookie starts
+  a fresh scope. `cache: {"mode":"off"}` skips reads and writes. A duplicate
+  in flight on this instance returns 409. Neither cancellation nor retries
+  provide a billing guarantee. Cached exchanges have a 24-hour reuse window
+  and a 500-entry process limit. The cache skips exchanges over 1,024 events
+  or 64 KiB of serialized events. Oversized judge comparisons skip reuse.
+- One instance admits six requests including slow uploads, with a 25-second
+  deadline and a rolling 20 attempts per minute per identity (5,000 identities).
+  Only a single IP in `x-vercel-forwarded-for` with `VERCEL=1` is used.
+  Missing, malformed and non-platform identities share a single quota.
+  Confirm the preview and production proxy configuration before relying on it.
+
+Verify keyless changes with `npm ci`, `npm test`, `./node_modules/.bin/tsc --noEmit`,
+`npm run lint`, `npm run eval` and `npm run build`. The build fetches Google Fonts.
 
 ## License
 

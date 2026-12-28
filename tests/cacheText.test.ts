@@ -52,3 +52,15 @@ test("semantic matches require verbatim system and history text", (t) => {
   assert.equal(lookup(key("What is the value?", "Reply in MW", "A B"), semantic).tier, "miss");
   assert.equal(lookup(key("Give me the value", "Reply in MW", "A  B"), semantic).tier, "semantic");
 });
+
+test("retention limits apply to event count and multibyte output independently", t => {
+  clear();
+  t.after(clear);
+  const small = { type: "text" as const, text: "ok" };
+  put(key("many"), "mock", null, Array(1025).fill(small));
+  put(key("large"), "mock", null, [{ type: "text", text: "文".repeat(22000) }]);
+  put(key("ordinary"), "mock", null, [small]);
+  assert.equal(lookup(key("many"), semantic).tier, "miss");
+  assert.equal(lookup(key("large"), semantic).tier, "miss");
+  assert.equal(lookup(key("ordinary"), semantic).tier, "exact");
+});

@@ -73,6 +73,7 @@ export async function establishStream(
   const tried: string[] = [];
 
   for (const provider of chain) {
+    signal?.throwIfAborted();
     // The mock never goes down — it's the guaranteed last resort.
     if (provider.name !== "mock" && isOpen(provider.name)) {
       tried.push(`${provider.name}:breaker-open`);
@@ -85,7 +86,8 @@ export async function establishStream(
     try {
       // Demo control: simulate this provider being down to show failover.
       if (req.forceOutage === provider.name && provider.name !== "mock") {
-        throw new Error(`${provider.name} outage (demo)`);
+        rescued = true;
+        continue; // A simulation must not open the shared circuit breaker.
       }
       const gen = provider.stream(pReq, signal);
       const first = await gen.next(); // triggers the request; may throw pre-first-token
@@ -93,6 +95,7 @@ export async function establishStream(
       recordSuccess(provider.name);
       return { provider, model, gen, first: first.value, rescued, tried };
     } catch (err) {
+      signal?.throwIfAborted();
       if (err instanceof Error && err.name === "AbortError") throw err;
       recordFailure(provider.name);
       rescued = true; // this candidate failed before the first token → try the next

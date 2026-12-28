@@ -72,19 +72,26 @@ export async function* streamChat(
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let nl: number;
-    while ((nl = buffer.indexOf("\n")) >= 0) {
-      const line = buffer.slice(0, nl).trim();
-      buffer = buffer.slice(nl + 1);
-      if (line) yield JSON.parse(line) as WireEvent;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      buffer += decoder.decode(value, { stream: !done });
+      if (done && buffer.trim()) buffer += "\n";
+      let nl: number;
+      while ((nl = buffer.indexOf("\n")) >= 0) {
+        const line = buffer.slice(0, nl).trim();
+        buffer = buffer.slice(nl + 1);
+        if (!line) continue;
+        const event = JSON.parse(line) as WireEvent;
+        yield event;
+        if (event.type === "done" || event.type === "error") return;
+      }
+      if (done) throw new Error("The response was interrupted.");
     }
+  } finally {
+    void reader.cancel().catch(() => {});
+    reader.releaseLock();
   }
-  const tail = buffer.trim();
-  if (tail) yield JSON.parse(tail) as WireEvent;
 }
 
 // ── The guided tour ──────────────────────────────────────────────────────────
@@ -116,7 +123,7 @@ export const SCENARIO: Scenario[] = [
   {
     arc: "Reuse — the savings",
     label: "Ask a paraphrase",
-    hint: "Different words, identical answer — a semantic HIT, replayed instantly at $0.",
+    hint: "A semantic hit reuses the answer. Embedding and guard checks may still cost money.",
     query: "Which city is the capital of France?",
   },
   {
@@ -156,6 +163,7 @@ export type Capabilities = {
   semantic: boolean;
   judge: boolean;
   liveProvider: boolean;
+  outageControl: boolean;
   threshold: number;
   model: string;
 };

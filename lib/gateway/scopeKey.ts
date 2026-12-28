@@ -18,7 +18,7 @@ export function lastUserQuery(messages: Message[]): string {
   return "";
 }
 
-export function scopeKey(req: ChatRequest): CacheKey {
+export function scopeKey(req: ChatRequest, scope = ""): CacheKey {
   const system = req.system ?? "";
   const query = lastUserQuery(req.messages);
   const lastUserIndex = req.messages.findLastIndex((m) => m.role === "user");
@@ -26,14 +26,13 @@ export function scopeKey(req: ChatRequest): CacheKey {
     req.messages.map((m, i) => [m.role, i === lastUserIndex ? null : m.content]),
   );
   const model = req.model;
-  // Bucket temperature to 0.1 — exact floats are sampling noise, not intent.
-  const tempBin = Math.round((req.temperature ?? 0) * 10) / 10;
+  const temperature = req.temperature ?? 0;
   const topP = req.topP ?? 1;
   const maxTokens = req.maxTokens;
   const hash = createHash("sha256")
-    .update(JSON.stringify([system, history, query, model, tempBin, topP, maxTokens]))
+    .update(JSON.stringify([system, history, query, model, scope, temperature, topP, maxTokens]))
     .digest("hex");
-  return { system, history, query, model, tempBin, topP, maxTokens, hash };
+  return { system, history, query, model, scope, temperature, topP, maxTokens, hash };
 }
 
 /** True when two keys share everything EXCEPT the query — the scope-isolation
@@ -43,7 +42,8 @@ export function sameScope(a: CacheKey, b: CacheKey): boolean {
     a.system === b.system &&
     a.history === b.history &&
     a.model === b.model &&
-    a.tempBin === b.tempBin &&
+    a.scope === b.scope &&
+    a.temperature === b.temperature &&
     a.topP === b.topP &&
     a.maxTokens === b.maxTokens
   );

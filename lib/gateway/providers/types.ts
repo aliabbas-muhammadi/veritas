@@ -18,7 +18,7 @@ export type ChatRequest = {
   system?: string;
   messages: Message[];
   model: string;
-  /** Default 0. Bucketed into the scope key so float noise isn't a cache miss. */
+  /** Default 0. Part of the verbatim cache scope. */
   temperature?: number;
   /** Default 1. */
   topP?: number;

@@ -53,7 +53,7 @@ export function MetricsStrip({ refreshKey }: { refreshKey: number }) {
           value={m ? String(m.guard.blocked) : "—"}
           accent={!!m && m.guard.blocked > 0}
         />
-        <Stat label="$ saved" value={m ? `${usd(m.cost.savedUsd)} (${pct(savedShare)})` : "—"} />
+        <Stat label="est. generation saved" value={m ? `${usd(m.cost.savedUsd)} (${pct(savedShare)})` : "—"} />
         <Stat label="TTFT p50/p95" value={m ? `${m.latency.ttftP50}/${m.latency.ttftP95}ms` : "—"} />
         <Stat
           label="rescued"

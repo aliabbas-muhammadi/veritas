@@ -1,3 +1,4 @@
+import { readJson } from "../readJson";
 /**
  * The intent guard — the difference between a cache *hit rate* and a *correct*
  * hit rate. It runs on the top semantic candidate (after cosine ≥ τ) and decides
@@ -140,32 +141,36 @@ const JUDGE_SYSTEM =
   "is far worse than a miss, so when in doubt reply NO. Reply with ONLY the word YES or NO.";
 
 /** Returns true if the judge says the two questions share an answer (keep the hit). */
-export async function llmJudgeGuard(a: string, b: string): Promise<boolean> {
+export async function llmJudgeGuard(a: string, b: string, signal?: AbortSignal, model = judgeModel()): Promise<boolean> {
   const key = process.env.ANTHROPIC_API_KEY;
-  // No judge configured ⇒ defer to Tier A (which already passed): keep the hit.
-  if (!key) return true;
+  if (!key) return true; // Keyless evaluation uses the deterministic guard alone.
+  const messages = [{ role: "user", content: `FIRST: ${a}\nSECOND: ${b}` }];
+  // Two legal queries may exceed the input budget when combined. Skip
+  // semantic reuse in that case rather than truncating the comparison.
+  if (Buffer.byteLength(JSON.stringify({ system: JUDGE_SYSTEM, messages })) > 8192) return false;
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
+      method: "POST", signal, redirect: "error",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model: judgeModel(),
+        model,
         max_tokens: 4,
         // Newer models 400 on temperature, and a 400 here fails every cache hit closed.
-        ...(acceptsSampling(judgeModel()) ? { temperature: 0 } : {}),
+        ...(acceptsSampling(model) ? { temperature: 0 } : {}),
         system: JUDGE_SYSTEM,
-        messages: [{ role: "user", content: `FIRST: ${a}\nSECOND: ${b}` }],
+        messages,
       }),
     });
     if (!res.ok) {
-      console.error(`judge: anthropic ${res.status}`);
+      void res.body?.cancel().catch(() => {});
       return false; // we asked for a verdict and couldn't get one ⇒ fail CLOSED
     }
-    const data = (await res.json()) as { content?: { type: string; text?: string }[] };
+    const data = (await readJson(res, 128 * 1024, signal)) as { stop_reason?: string; content?: { type: string; text?: string }[] };
+    if (data.stop_reason !== "end_turn" || data.content?.length !== 1 || data.content[0]?.type !== "text") return false;
     const text = (data.content ?? []).map((c) => c.text ?? "").join("").trim().toUpperCase();
     return text === "YES";
-  } catch (err) {
-    console.error("judge failed:", err);
+  } catch {
+    signal?.throwIfAborted();
     return false; // a fast wrong answer is worse than a miss ⇒ fail CLOSED
   }
 }

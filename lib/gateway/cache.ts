@@ -88,6 +88,9 @@ export function put(
   events: ProviderEvent[],
   usage?: Usage,
 ): void {
+  // The transport cap includes SSE framing. Bound retained data separately:
+  // a pathological stream should never occupy a megabyte per cached entry.
+  if (events.length > 1024 || Buffer.byteLength(JSON.stringify(events)) > 64 * 1024) return;
   store.set(key.hash, {
     key,
     query: key.query,

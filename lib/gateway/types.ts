@@ -14,7 +14,8 @@ export type CacheKey = {
   history: string;
   query: string;
   model: string;
-  tempBin: number;
+  temperature: number;
+  scope: string;
   topP: number;
   maxTokens: number;
   hash: string;
@@ -105,6 +106,7 @@ export type ObserveEvent = {
   "veritas.cache.dollars_saved"?: number;
   "veritas.latency.ttft_ms"?: number;
   "veritas.latency.total_ms": number;
+  /** Estimated generation only. Excludes auxiliary calls and failed attempts. */
   "veritas.cost.dollars": number;
   "veritas.resilience.rescued"?: boolean;
   /** True when this miss exists *because* the intent guard refused a candidate

@@ -13,14 +13,10 @@ import { AnthropicProvider } from "./anthropic";
 import { OpenAIProvider } from "./openai";
 import { MockProvider } from "./mock";
 
-const anthropic = new AnthropicProvider();
-const openai = new OpenAIProvider();
-const mock = new MockProvider();
-
 /** The ordered list of providers to try for a request. */
 export function providerChain(): Provider[] {
   const chain: Provider[] = [];
-  for (const p of [anthropic, openai]) if (p.available()) chain.push(p);
-  chain.push(mock); // last resort
+  for (const p of [new AnthropicProvider(), new OpenAIProvider()]) if (p.available()) chain.push(p);
+  chain.push(new MockProvider()); // last resort
   return chain;
 }

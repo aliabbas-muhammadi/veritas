@@ -6,7 +6,7 @@
  * key is set; throws on transport error so resilience (P4) can fail over.
  */
 import type { ChatRequest, Provider, ProviderEvent, Usage } from "./types";
-import { sseEvents, safeText } from "./sse";
+import { sseEvents } from "./sse";
 
 const API = "https://api.anthropic.com/v1/messages";
 const VERSION = "2023-06-01";
@@ -17,7 +17,7 @@ const VERSION = "2023-06-01";
 const ACCEPTS_SAMPLING = /^claude-(?:3|haiku-4-5|sonnet-4|opus-4-(?:[0-6](?!\d)|\d{8}))/;
 export const acceptsSampling = (model: string) => ACCEPTS_SAMPLING.test(model);
 
-type AnthropicDelta = { type?: string; text?: string };
+type AnthropicDelta = { type?: string; text?: string; stop_reason?: string };
 type AnthropicStreamEvent = {
   delta?: AnthropicDelta;
   message?: { usage?: { input_tokens?: number } };
@@ -41,7 +41,7 @@ export class AnthropicProvider implements Provider {
     if (!key) throw new Error("anthropic: ANTHROPIC_API_KEY is not set");
 
     const res = await fetch(API, {
-      method: "POST",
+      method: "POST", redirect: "error",
       headers: {
         "x-api-key": key,
         "anthropic-version": VERSION,
@@ -58,32 +58,32 @@ export class AnthropicProvider implements Provider {
       signal,
     });
     if (!res.ok || !res.body) {
-      throw new Error(`anthropic: ${res.status} ${await safeText(res)}`);
+      void res.body?.cancel().catch(() => {});
+      throw new Error(`anthropic: ${res.status}`);
     }
 
     let first = true;
+    let finished = false;
     let usage: Usage | undefined;
-    for await (const { event, data } of sseEvents(res.body)) {
-      if (data === "[DONE]") {
-        yield { type: "done", model: req.model, usage };
-        return;
-      }
-      let ev: AnthropicStreamEvent;
-      try {
-        ev = JSON.parse(data) as AnthropicStreamEvent;
-      } catch {
-        continue;
-      }
+    for await (const { event, data } of sseEvents(res.body, signal)) {
+      const ev = JSON.parse(data) as AnthropicStreamEvent;
       if (event === "message_stop") {
+        if (first || !finished) throw new Error("Incomplete message");
         yield { type: "done", model: req.model, usage };
         return;
+      }
+      if (event === "message_delta" && ev.delta?.stop_reason != null) {
+        if (ev.delta.stop_reason !== "end_turn") throw new Error("Interrupted message");
+        finished = true;
       }
       if (event === "content_block_delta" && ev.delta?.type === "text_delta") {
+        if (finished || typeof ev.delta.text !== "string") throw new Error("Invalid message delta");
+        if (!ev.delta.text) continue;
         if (first) {
           first = false;
           yield { type: "first_token", at: Date.now() };
         }
-        yield { type: "text", text: ev.delta.text ?? "" };
+        yield { type: "text", text: ev.delta.text };
       } else if (event === "message_start" && ev.message?.usage) {
         usage = { inputTokens: ev.message.usage.input_tokens ?? 0, outputTokens: 0 };
       } else if (event === "message_delta" && ev.usage) {
@@ -92,7 +92,7 @@ export class AnthropicProvider implements Provider {
           outputTokens: ev.usage.output_tokens ?? 0,
         };
       } else if (event === "error") {
-        throw new Error(`anthropic stream error: ${data}`);
+        throw new Error("Anthropic stream error");
       }
     }
     throw new Error("anthropic stream ended before message_stop");

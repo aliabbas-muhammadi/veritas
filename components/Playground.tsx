@@ -22,16 +22,20 @@ export function Playground() {
   const [caps, setCaps] = useState<Capabilities | null>(null);
   const [metricsKey, setMetricsKey] = useState(0);
   const idRef = useRef(1);
+  const active = useRef<AbortController | null>(null);
 
   useEffect(() => {
     fetch("/api/capabilities", { cache: "no-store" })
       .then((r) => r.json())
       .then((c: Capabilities) => setCaps(c))
       .catch(() => {});
+    return () => active.current?.abort();
   }, []);
 
   async function send(query: string, forceOutage: ProviderName | null) {
-    if (!query.trim() || running) return;
+    if (!query.trim() || active.current) return;
+    const controller = new AbortController();
+    active.current = controller;
     setRunning(true);
     const id = idRef.current++;
     setTurns((t) => [{ id, query, text: "", streaming: true, outage: forceOutage }, ...t]);
@@ -40,7 +44,7 @@ export function Playground() {
 
     let acc = "";
     try {
-      for await (const ev of streamChat(query, { forceOutage })) {
+      for await (const ev of streamChat(query, { forceOutage, signal: controller.signal })) {
         if (ev.type === "meta") {
           patch({
             cache: ev.cache,
@@ -70,6 +74,7 @@ export function Playground() {
       patch({ error: e instanceof Error ? e.message : "request failed", streaming: false });
     } finally {
       patch({ streaming: false });
+      active.current = null;
       setRunning(false);
       setMetricsKey((k) => k + 1);
     }
@@ -78,7 +83,7 @@ export function Playground() {
   async function runStep(i: number, s: Scenario) {
     if (s.forceOutage) setOutage(true);
     await send(s.query, s.forceOutage ?? (outage ? "anthropic" : null));
-    setTourIdx(Math.min(i + 1, SCENARIO.length));
+    setTourIdx(Math.min(i + 1, steps.length));
   }
 
   function onSubmit(e: React.FormEvent) {
@@ -90,8 +95,9 @@ export function Playground() {
   }
 
   // Group the scenario into its narrative arcs for display.
+  const steps = caps?.outageControl ? SCENARIO : SCENARIO.filter(s => !s.forceOutage);
   const arcs: { arc: string; steps: { i: number; s: Scenario }[] }[] = [];
-  SCENARIO.forEach((s, i) => {
+  steps.forEach((s, i) => {
     const last = arcs[arcs.length - 1];
     if (last && last.arc === s.arc) last.steps.push({ i, s });
     else arcs.push({ arc: s.arc, steps: [{ i, s }] });
@@ -107,8 +113,9 @@ export function Playground() {
       <section className="rounded-xl border border-line p-4 sm:p-5">
         <h2 className="eyebrow">Guided tour — click in order</h2>
         <p className="mt-1 text-xs text-ink-faint">
-          Each &ldquo;prime&rdquo; caches an answer the next step tries to reuse. Watch the
-          verdict on every turn below.
+          {caps?.semantic
+            ? "Each prime caches an answer the next step tries to reuse."
+            : "Semantic matching is off. The examples below use exact matching only."}
         </p>
         <div className="mt-3 space-y-3">
           {arcs.map((group) => (
@@ -121,7 +128,7 @@ export function Playground() {
                     type="button"
                     disabled={running}
                     onClick={() => runStep(i, s)}
-                    title={s.hint}
+                    title={caps?.semantic || s.forceOutage ? s.hint : s.query}
                     className={
                       "rounded-lg border px-3 py-1.5 text-left text-xs transition-colors disabled:opacity-40 " +
                       (i === tourIdx
@@ -137,9 +144,9 @@ export function Playground() {
           ))}
         </div>
         <p className="mt-3 text-[11px] text-ink-faint">
-          {tourIdx >= SCENARIO.length
+          {tourIdx >= steps.length
             ? "Tour complete — try your own questions below."
-            : `Next up: ${SCENARIO[tourIdx]?.hint}`}
+            : `Next up: ${caps?.semantic ? steps[tourIdx]?.hint : steps[tourIdx]?.query}`}
         </p>
       </section>
 
@@ -161,7 +168,7 @@ export function Playground() {
             {running ? "…" : "Send"}
           </button>
         </div>
-        <OutageToggle on={outage} onChange={setOutage} disabled={running} />
+        {caps?.outageControl && <OutageToggle on={outage} onChange={setOutage} disabled={running} />}
       </form>
 
       {/* Transcript — newest first */}
@@ -180,7 +187,7 @@ export function Playground() {
 }
 
 function ModeBanner({ caps }: { caps: Capabilities }) {
-  const live = caps.semantic && caps.judge;
+  const live = caps.liveProvider;
   return (
     <div
       className={
@@ -190,15 +197,14 @@ function ModeBanner({ caps }: { caps: Capabilities }) {
           : "border-line bg-paper-sunken/60 text-ink-muted")
       }
     >
-      <span className="font-medium">{live ? "Live mode" : "Limited mode"}</span>
+      <span className="font-medium">{live ? "Live mode" : "Offline demo"}</span>
       <span className="opacity-90">
         semantic cache {caps.semantic ? "on" : "off"} · judge {caps.judge ? "on" : "off"} · τ{" "}
         {caps.threshold} · {caps.model}
       </span>
       {!live && (
         <span className="opacity-90">
-          — set OPENAI_API_KEY + ANTHROPIC_API_KEY (and SEMANTIC_CACHE=on, GUARD_JUDGE=on) for
-          the full cache + guard.
+          No provider calls. Repeat a question verbatim to see an exact cache hit.
         </span>
       )}
     </div>
@@ -251,7 +257,7 @@ function TurnCard({ turn }: { turn: Turn }) {
           {!turn.cached && turn.model && <span>{turn.model}</span>}
           {typeof turn.ttftMs === "number" && <span>TTFT {turn.ttftMs}ms</span>}
           {typeof turn.totalMs === "number" && <span>total {turn.totalMs}ms</span>}
-          <span>cost ${turn.costUsd?.toFixed(5) ?? "0"}</span>
+          <span>est. generation cost {turn.costUsd == null ? "—" : "$" + turn.costUsd.toFixed(5)}</span>
         </div>
       )}
     </div>

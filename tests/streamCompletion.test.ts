@@ -19,10 +19,13 @@ for (const provider of ["anthropic", "openai"] as const) {
       const key = provider === "anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";
       const other = provider === "anthropic" ? "OPENAI_API_KEY" : "ANTHROPIC_API_KEY";
       const oldKey = process.env[key];
+      const oldSemantic = process.env.SEMANTIC_CACHE;
+      process.env.SEMANTIC_CACHE = "off";
       const oldOther = process.env[other];
       process.env[key] = "fixture";
       delete process.env[other];
       t.after(() => {
+        if (oldSemantic === undefined) delete process.env.SEMANTIC_CACHE; else process.env.SEMANTIC_CACHE = oldSemantic;
         if (oldKey === undefined) delete process.env[key]; else process.env[key] = oldKey;
         if (oldOther === undefined) delete process.env[other]; else process.env[other] = oldOther;
         clear();
@@ -32,14 +35,16 @@ for (const provider of ["anthropic", "openai"] as const) {
       const token = provider === "anthropic"
         ? 'event: content_block_delta\ndata: {"delta":{"type":"text_delta","text":"hello"}}\n\n'
         : 'data: {"choices":[{"delta":{"content":"hello"}}]}\n\n';
-      const terminal = provider === "anthropic" ? 'event: message_stop\ndata: {}\n\n' : 'data: [DONE]\n\n';
+      const terminal = provider === "anthropic"
+        ? 'event: message_delta\ndata: {"delta":{"stop_reason":"end_turn"}}\n\nevent: message_stop\ndata: {}\n\n'
+        : 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n';
       let calls = 0;
       t.mock.method(globalThis, "fetch", () => new Response(
         ++calls === 1 ? (partial ? token : "") : (token + terminal).replaceAll("\n", "\r\n"),
       ));
       const req: GatewayRequest = {
         model: provider === "anthropic" ? "claude-haiku-4-5" : "gpt-4o-mini",
-        maxTokens: 8, cache: { mode: "off" }, messages: [{ role: "user", content: "hello" }],
+        maxTokens: 8, cache: { mode: "auto" }, messages: [{ role: "user", content: "hello" }],
       };
       const first = await exchange(req);
       if (partial) {

@@ -5,12 +5,13 @@
  * stream. Doubles as the cheap fallback target (gpt-4o-mini) for failover.
  */
 import type { ChatRequest, Provider, ProviderEvent, Usage } from "./types";
-import { sseEvents, safeText } from "./sse";
+import { sseEvents } from "./sse";
 
 const API = "https://api.openai.com/v1/chat/completions";
 
 type OpenAIChunk = {
-  choices?: { delta?: { content?: string } }[];
+  choices?: { delta?: { content?: string; refusal?: string }; finish_reason?: string | null }[];
+  error?: unknown;
   usage?: { prompt_tokens?: number; completion_tokens?: number };
 };
 
@@ -35,7 +36,7 @@ export class OpenAIProvider implements Provider {
     for (const m of req.messages) messages.push({ role: m.role, content: m.content });
 
     const res = await fetch(API, {
-      method: "POST",
+      method: "POST", redirect: "error",
       headers: { Authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({
         model: req.model,
@@ -49,23 +50,30 @@ export class OpenAIProvider implements Provider {
       signal,
     });
     if (!res.ok || !res.body) {
-      throw new Error(`openai: ${res.status} ${await safeText(res)}`);
+      void res.body?.cancel().catch(() => {});
+      throw new Error(`openai: ${res.status}`);
     }
 
     let first = true;
+    let finished = false;
     let usage: Usage | undefined;
-    for await (const { data } of sseEvents(res.body)) {
+    for await (const { data } of sseEvents(res.body, signal)) {
       if (data === "[DONE]") {
+        if (first || !finished) throw new Error("Incomplete completion");
         yield { type: "done", model: req.model, usage };
         return;
       }
-      let chunk: OpenAIChunk;
-      try {
-        chunk = JSON.parse(data) as OpenAIChunk;
-      } catch {
-        continue;
+      const chunk = JSON.parse(data) as OpenAIChunk;
+      if (chunk.error || !Array.isArray(chunk.choices) || chunk.choices.length > 1)
+        throw new Error("Invalid completion");
+      const choice = chunk.choices[0];
+      const text = choice?.delta?.content;
+      if ((finished && choice) || choice?.delta?.refusal || (text != null && typeof text !== "string"))
+        throw new Error("Invalid completion delta");
+      if (choice?.finish_reason != null) {
+        if (choice.finish_reason !== "stop") throw new Error("Interrupted completion");
+        finished = true;
       }
-      const text = chunk.choices?.[0]?.delta?.content;
       if (text) {
         if (first) {
           first = false;
