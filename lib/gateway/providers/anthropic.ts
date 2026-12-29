@@ -20,7 +20,8 @@ export const acceptsSampling = (model: string) => ACCEPTS_SAMPLING.test(model);
 // Models that take sampling parameters accept only one of the two per request.
 const samplingParams = (req: ChatRequest) => {
   if (!acceptsSampling(req.model)) return {};
-  return req.topP === undefined ? { temperature: req.temperature ?? 0 } : { top_p: req.topP };
+  // top_p 1 means "no limit", so it must not cost the caller their temperature.
+  return req.topP === undefined || req.topP === 1 ? { temperature: req.temperature ?? 0 } : { top_p: req.topP };
 };
 
 type AnthropicDelta = { type?: string; text?: string; stop_reason?: string };

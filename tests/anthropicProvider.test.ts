@@ -52,5 +52,8 @@ test("older models get temperature or top_p, never both (Anthropic rejects the p
     const nucleus = await sentBody(model, 0.9);
     assert.equal(nucleus.top_p, 0.9, `${model} top_p`);
     assert.equal("temperature" in nucleus, false, `${model} temperature`);
+    const unlimited = await sentBody(model, 1);
+    assert.equal(unlimited.temperature, 0, `${model} keeps temperature when top_p is 1`);
+    assert.equal("top_p" in unlimited, false, `${model} top_p of 1`);
   }
 });
