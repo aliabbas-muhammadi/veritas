@@ -4,7 +4,7 @@
  * (terminated by `data: [DONE]`) into the same normalized {@link ProviderEvent}
  * stream. Doubles as the cheap fallback target (gpt-4o-mini) for failover.
  */
-import type { ChatRequest, Provider, ProviderEvent, Usage } from "./types";
+import { ProviderHttpError, type ChatRequest, type Provider, type ProviderEvent, type Usage } from "./types";
 import { sseEvents } from "./sse";
 
 const API = "https://api.openai.com/v1/chat/completions";
@@ -51,7 +51,7 @@ export class OpenAIProvider implements Provider {
     });
     if (!res.ok || !res.body) {
       void res.body?.cancel().catch(() => {});
-      throw new Error(`openai: ${res.status}`);
+      throw new ProviderHttpError("openai", res.status);
     }
 
     let first = true;

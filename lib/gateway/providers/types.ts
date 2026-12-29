@@ -37,6 +37,13 @@ export type ProviderEvent =
   | { type: "text"; text: string }
   | { type: "done"; model: string; usage?: Usage };
 
+/** A non-2xx upstream reply. Keeps the status so the breaker can tell a bad request from an outage. */
+export class ProviderHttpError extends Error {
+  constructor(provider: ProviderName, readonly status: number) {
+    super(`${provider}: ${status}`);
+  }
+}
+
 export type ProviderName = "anthropic" | "openai" | "mock";
 
 export interface Provider {

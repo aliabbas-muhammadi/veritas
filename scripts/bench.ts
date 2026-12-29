@@ -18,7 +18,9 @@ import type { GatewayRequest } from "@/lib/gateway/types";
 // The guarded semantic cache, at the recommended operating point from the eval.
 process.env.SEMANTIC_CACHE = "on";
 process.env.GUARD_JUDGE = "on";
-process.env.CACHE_THRESHOLD = process.env.CACHE_THRESHOLD || "0.72";
+// Passed on each request: the gateway reads CACHE_THRESHOLD when it is imported,
+// which happens before this file's own code runs.
+const THRESHOLD = Number(process.env.CACHE_THRESHOLD || "0.72");
 
 const MODEL = process.env.GATEWAY_PRIMARY_MODEL || "claude-haiku-4-5";
 const MAX_TOKENS = 200;
@@ -65,6 +67,7 @@ async function drive(q: string): Promise<void> {
     messages: [{ role: "user", content: q }],
     model: MODEL,
     maxTokens: MAX_TOKENS,
+    cache: { mode: "auto", threshold: THRESHOLD },
   };
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   for await (const _ev of runGateway(req)) {
@@ -80,7 +83,7 @@ async function main() {
   reset();
   console.log(
     `Benchmark — ${stream.length} requests through the guarded gateway ` +
-      `(model ${MODEL}, τ=${process.env.CACHE_THRESHOLD}, semantic+judge on)\n`,
+      `(model ${MODEL}, τ=${THRESHOLD}, semantic+judge on)\n`,
   );
   const t0 = Date.now();
   for (const q of stream) await drive(q);

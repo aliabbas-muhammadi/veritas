@@ -15,10 +15,15 @@
  * consecutive failures it's pulled from the pool for a cooldown.
  */
 import type { GatewayRequest, ProviderEvent, ProviderName } from "./types";
-import type { Provider } from "./providers/types";
+import { ProviderHttpError, type Provider } from "./providers/types";
 
 const FAIL_THRESHOLD = 3;
 const COOLDOWN_MS = 30_000;
+
+// The caller's request was rejected, which says nothing about the provider's
+// health. Counting these would let one bad client open the breaker for everyone.
+const REQUEST_REJECTED = new Set([400, 413, 422]);
+const isRequestRejected = (err: unknown) => err instanceof ProviderHttpError && REQUEST_REJECTED.has(err.status);
 
 type Breaker = { fails: number; openUntil: number };
 const breakers = new Map<ProviderName, Breaker>();
@@ -97,7 +102,7 @@ export async function establishStream(
     } catch (err) {
       signal?.throwIfAborted();
       if (err instanceof Error && err.name === "AbortError") throw err;
-      recordFailure(provider.name);
+      if (!isRequestRejected(err)) recordFailure(provider.name);
       rescued = true; // this candidate failed before the first token → try the next
       continue;
     }
