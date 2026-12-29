@@ -20,11 +20,11 @@ export default function PlaygroundPage() {
         The cache, proving itself.
       </h1>
       <p className="mt-4 max-w-2xl leading-relaxed text-ink-muted">
-        This is the real gateway, not a mockup. A paraphrase reuses a cached answer at $0; a
+        This is the real gateway code. With live providers switched on, a paraphrase reuses a cached answer at $0; a
         near-identical question with the <em>opposite</em> answer embeds just as close, but the
         intent guard turns it into a correct miss instead of a confident wrong answer — the
-        failure mode the commercial tier never measures. Flip the outage switch to see
-        pre-first-token failover. Every number below is measured, live.
+        failure mode the commercial tier never measures. The status line below
+        says which of these are on right now; in offline mode only exact repeats hit the cache.
       </p>
 
       <div className="mt-9">
@@ -32,7 +32,7 @@ export default function PlaygroundPage() {
       </div>
 
       <p className="mt-10 border-t border-line pt-6 text-[11px] leading-relaxed text-ink-faint">
-        Public demo over cheap models (Claude Haiku + gpt-4o-mini), IP rate-limited. The cache,
+        Public demo, IP rate-limited, using cheap models when live providers are on. The cache,
         metrics, and rate limiter are per-instance and in-memory, so figures reflect this
         server&rsquo;s recent traffic. A mid-stream provider failure (after the first token) is
         surfaced as a partial answer plus an error, never a faked seamless retry — once headers
