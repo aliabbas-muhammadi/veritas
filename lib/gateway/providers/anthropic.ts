@@ -5,7 +5,7 @@
  * {@link ProviderEvent} stream. Degrades to the mock provider upstream when no
  * key is set; throws on transport error so resilience (P4) can fail over.
  */
-import type { ChatRequest, Provider, ProviderEvent, Usage } from "./types";
+import { ProviderHttpError, type ChatRequest, type Provider, type ProviderEvent, type Usage } from "./types";
 import { sseEvents } from "./sse";
 
 const API = "https://api.anthropic.com/v1/messages";
@@ -16,6 +16,12 @@ const VERSION = "2023-06-01";
 // ponytail: an allow-list of older ids, so an unknown newer model gets none; extend it only for an older id.
 const ACCEPTS_SAMPLING = /^claude-(?:3|haiku-4-5|sonnet-4|opus-4-(?:[0-6](?!\d)|\d{8}))/;
 export const acceptsSampling = (model: string) => ACCEPTS_SAMPLING.test(model);
+
+// Models that take sampling parameters accept only one of the two per request.
+const samplingParams = (req: ChatRequest) => {
+  if (!acceptsSampling(req.model)) return {};
+  return req.topP === undefined ? { temperature: req.temperature ?? 0 } : { top_p: req.topP };
+};
 
 type AnthropicDelta = { type?: string; text?: string; stop_reason?: string };
 type AnthropicStreamEvent = {
@@ -50,7 +56,7 @@ export class AnthropicProvider implements Provider {
       body: JSON.stringify({
         model: req.model,
         max_tokens: req.maxTokens,
-        ...(acceptsSampling(req.model) ? { temperature: req.temperature ?? 0, top_p: req.topP } : {}),
+        ...samplingParams(req),
         system: req.system,
         stream: true,
         messages: req.messages.map((m) => ({ role: m.role, content: m.content })),
@@ -59,7 +65,7 @@ export class AnthropicProvider implements Provider {
     });
     if (!res.ok || !res.body) {
       void res.body?.cancel().catch(() => {});
-      throw new Error(`anthropic: ${res.status}`);
+      throw new ProviderHttpError("anthropic", res.status);
     }
 
     let first = true;
